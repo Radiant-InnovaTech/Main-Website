@@ -37,7 +37,7 @@ SOLUTIONS = {"file": "pages/solutions.html", "path": "/pages/solutions.html",
   ("h1", "Who Hydra is for"),
   ("lead", "Hydra is built for regulated Ghanaian institutions that collect alerts and do not have enough analysts to read them all. Today we work with their security teams. Once we are licensed, we plan to run it for them."),
   ("h2", "Banks, payment companies and fintechs"),
-  ("p", "You run a small security team, or you do not have one. You may already collect alerts from tools such as Wazuh or Microsoft Defender. The Bank of Ghana's 2026 cybersecurity directive expects you to detect threats and respond to them. Hydra gives your team a first pass on every alert, and an evidence trail your auditors can follow. Once we hold our licence, we plan to run it for you."),
+  ("p", "You run a small security team, or you do not have one. You may already collect alerts from tools such as Wazuh or Microsoft Defender. The Bank of Ghana's 2026 cybersecurity directive expects you to detect threats and respond to them. Hydra gives your team a first pass on every alert, and an evidence trail your auditors can follow. Once we hold our licence, we plan to run it for you. Today we host Hydra and your alerts are pushed to us; running it inside your own environment, or split between the two, is what we are building towards. [The three deployment types](/pages/how-it-works.html#deployment-types)."),
   ("h2", "Licensed cyber firms"),
   ("p", "If you run monitoring for clients, Hydra can be the first pass your analysts review. Today Hydra is a platform, and your analysts run the monitoring. Radiant does not run a customer's security operations centre yet. We plan to, once we are licensed, so tell us how you would want to work with us."),
   ("h2", "What Hydra recognises today"),
@@ -225,7 +225,9 @@ def render_blocks(p):
     for b in rest:
         if b[0] == "h2":
             if open_: o.append("</div></section>")
-            o.append('<section class="sec"><div class="wrap narrow">'); open_ = True
+            # An optional third value is the section's id, so other pages can link to it.
+            sid = f' id="{b[2]}"' if len(b) > 2 else ""
+            o.append(f'<section class="sec"{sid}><div class="wrap narrow">'); open_ = True
         o.append(render_block(b, p))
     if open_: o.append("</div></section>")
     return "\n".join(o)
