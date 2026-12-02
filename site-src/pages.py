@@ -169,6 +169,7 @@ SECURITY = {
     "**ISO 27001 and SOC 2.** We are scoping both. We have not started, and we do not hold either.",
     "**A web application firewall and shared rate limiting** at the network edge. Rate limiting is applied in the application today.",
     "**High availability, point-in-time recovery and agreed recovery targets,** before we offer a service level. During an evaluation we do not promise one.",
+    "**Deployment inside your own environment, and the split option.** Today Hydra is hosted by us (the table below lists every provider that handles data in that setup). We are working toward the other two deployment types in [section 8 of How it works](/pages/how-it-works.html#deployment-types). We have pilots in the pipeline, not live deployments.",
   ]),
 
   ("h2", "Where your data goes"),
@@ -261,18 +262,27 @@ HOWITWORKS = {
   ("p", "Hydra is hosted by us on Google Cloud in Iowa, in the United States. When model processing is enabled, we run an open model ourselves in that environment. We do not use Vertex AI or send alerts to another hosted model provider, and we do not train models on your data. Hydra reads alert details, not file contents, email contents, passwords or payment card data. The full list of providers is on our [Security page](/pages/security.html)."),
   ("p", "Two kinds of lookup leave our environment. If you set up a reputation provider, Hydra sends it public IP addresses, domain names and file hashes from an alert, and never a private address (the exception is Tenable, which is sent the name or address of a host so it can return that host's known vulnerabilities). Hydra also checks when a domain name on an alert was registered, by asking the public registration service at rdap.org; that is on unless you switch it off in Settings. Each of these is described, with what it sends, in the Compliance Pack report of your workspace."),
 
-  ("h2", "8. What Hydra does not do yet"),
+  ("h2", "8. How you can run it: three deployment types", "deployment-types"),
+  ("p", "Every institution's rules about where its security data may live are different. We are building Hydra so a bank can pick the answer that fits its own. We describe all three, and which one is running today, plainly."),
+  ("ul", [
+    "**Type 1: hosted by us, alerts pushed out.** This is how Hydra runs today. Your tools (Wazuh, Splunk, Microsoft Sentinel and others) send Hydra a copy of each alert over an encrypted connection to the hosted platform described in section 7. Nothing in Hydra reaches into your network. It is the fastest way to start, and your own rules decide what is allowed to leave the building.",
+    "**Type 2: inside your environment.** The same Hydra would run inside your data centre or your own cloud account. Alerts, evidence and the AI model would all stay within your boundary, with nothing phoning home. It is meant for the strictest rules: no data crosses your edge. You would provide the servers; we would help set it up and support it.",
+    "**Type 3: split.** A light control plane would stay with us (updates, licensing), while your alerts and evidence stay in your environment. It would suit teams that want our operational support without moving their data. It has the most moving parts of the three.",
+  ]),
+  ("p", "Type 1 runs today. Types 2 and 3 are what we intend to support, and we are working towards them now. We have pilots in the pipeline, not live deployments, and we will not say otherwise."),
+
+  ("h2", "9. What Hydra does not do yet"),
   ("ul", [
     "The built-in checks cover Windows events only.",
     "Hydra can run read-only searches of a tool you have connected, during an investigation and in a threat hunt, but only if you switch them on. They are off by default, each one has its own limits and hourly budget, every search is recorded with a SHA-256 of what came back, and the kill switch stops all of them. Today this covers Wazuh. The AI model picks from fixed searches and never writes a query. We have built and tested this, and no customer's systems have been searched with it, because we have no customers.",
     "The lookups described in section 7 are on only for the providers you set up. We have not used them on any customer's alerts.",
     "Our latest lab test used Qwen3.8-27B with engine v2 on 277 recorded cases. Engine v2 is not enabled in production; the program-evidence result is an upper bound, not a production estimate. [Read it in full](/pages/our-test-results.html).",
     "We have no customers yet.",
-    "We do not offer on-premises or air-gapped deployment. We host Hydra.",
+    "Today we host Hydra (section 8, type 1). Deployment inside your own environment, and the split option (types 2 and 3), are what we are building towards and piloting, not running for a customer yet.",
     "Today we do not run your security monitoring. Your analysts do. Running it for you as a licensed service is the plan, and it waits for our licence.",
   ]),
 
-  ("h2", "9. What we are working on next"),
+  ("h2", "10. What we are working on next"),
   ("p", "These are plans, not features, and we are not giving dates."),
   ("ul", [
     "Read-only searches of Microsoft Defender and CrowdStrike Falcon, in the same way as Wazuh today.",
