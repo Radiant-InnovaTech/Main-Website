@@ -222,7 +222,7 @@ HOWITWORKS = {
              ["Five or more Kerberos tickets requested with weak encryption", "Kerberoasting, an attack on service accounts", "One or two tickets with strong encryption are ordinary service access"],
              ["Someone added to Domain Admins, especially from a machine that is not a domain controller", "Privilege escalation", "Someone added to the ordinary Users group is routine onboarding"],
              ["A program starts listening on an unusual port", "Can be a hidden backdoor", "A vendor agent using a high temporary port is normal"]]),
-  ("p", "**Where these checks apply.** Today the built-in checks cover Windows events (Sysmon and the Windows security log), sign-in and account events from Okta, Microsoft Entra ID and Google Workspace, findings from AWS GuardDuty and Google Cloud Security Command Center, and single network connections reported by Suricata, Zeek or a firewall. The network checks look at one connection at a time, for example an address on the internet reaching a computer's remote desktop. For Linux hosts Hydra relies on the AI model and the evidence it gathers, because we have not yet written built-in checks for them."),
+  ("p", "**Where these checks apply.** Today the built-in checks cover Windows events (Sysmon and the Windows security log), sign-in and account events from Okta, Microsoft Entra ID and Google Workspace, findings from AWS GuardDuty and Google Cloud Security Command Center, and single network connections reported by Suricata, Zeek or a firewall. Those connection checks look at one connection first, for example an address on the internet reaching a computer's remote desktop, and they can also look back over this workspace's own earlier alerts to see a pattern: one computer calling the same address at a steady rhythm, or reaching many computers on one port in ten minutes. They count only connections that raised an alert here, not a full flow log, and they say so in the answer. For Linux hosts Hydra relies on the AI model and the evidence it gathers, because we have not yet written built-in checks for them."),
 
   ("h2", "3. How the verdict is made"),
   ("p", "There are three verdicts: **attack** (a true positive), **harmless** (a false positive), and **needs a person** (needs context). The AI model proposes one. Hydra's rules then check it."),
@@ -273,7 +273,7 @@ HOWITWORKS = {
 
   ("h2", "9. What Hydra does not do yet"),
   ("ul", [
-    "The built-in checks do not cover Linux hosts yet. The network checks look at one connection at a time: they cannot yet see a pattern across many alerts, such as a computer calling the same address at a steady rhythm.",
+    "The built-in checks do not cover Linux hosts yet. The network checks can see a pattern across this workspace's own earlier alerts, such as a computer calling the same address at a steady rhythm, but only connections that raised an alert here, not your full flow log. A pattern never decides a verdict on its own: it needs something else agreeing, such as a poor reputation.",
     "Hydra can run read-only searches of a tool you have connected, during an investigation and in a threat hunt, but only if you switch them on. They are off by default, each one has its own limits and hourly budget, every search is recorded with a SHA-256 of what came back, and the kill switch stops all of them. Today this covers Wazuh. The AI model picks from fixed searches and never writes a query. We have built and tested this, and no customer's systems have been searched with it, because we have no customers.",
     "The lookups described in section 7 are on only for the providers you set up. We have not used them on any customer's alerts.",
     "Our latest lab test used Qwen3.8-27B with engine v2 on 277 recorded cases. Production now runs engine v2, but not that model, so the program-evidence result is an upper bound, not a production estimate. [Read it in full](/pages/our-test-results.html).",
@@ -286,7 +286,7 @@ HOWITWORKS = {
   ("p", "These are plans, not features, and we are not giving dates."),
   ("ul", [
     "Read-only searches of Microsoft Defender and CrowdStrike Falcon, in the same way as Wazuh today.",
-    "Built-in checks for Linux hosts, and network checks that look across alerts (a steady rhythm to one address, or one computer reaching many others).",
+    "Built-in checks for Linux hosts, and network checks that go further across alerts. They already see a steady rhythm or a sweep inside this workspace's own alerts; next is what is normal for a destination over time, which needs the per-host and per-address history we are building.",
     "Threat hunts that run on a schedule you choose. Today the only automatic hunt is the hourly check of a threat feed you provide.",
     "An operated service: once we hold our licence, we plan to run Hydra for you, with our analysts handling the alerts that need a person.",
   ]),
