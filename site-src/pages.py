@@ -45,7 +45,7 @@ HOME = {
   ("h2", "What we have measured, and what we have not"),
   ("p", "In a lab test with Qwen3.8-27B and program evidence, Hydra confirmed 23 of 26 attacks and cleared 204 of 251 harmless alerts. No attacks were dismissed and no false alarms were raised in this sample."),
   ("p", "The program-history setup separates attacks from harmless activity by construction, so this is an upper bound, not a production estimate. The full results include two other evidence settings and every case left to a person."),
-  ("small", "Measured 25 October 2026 on 277 recorded cases. Engine v2 is not enabled in production."),
+  ("small", "Measured 25 October 2026 on 277 recorded cases, with a model production does not run."),
   ("link", "Read the test in full", "/pages/our-test-results.html"),
 
   ("h2", "Connectors we have built"),
@@ -222,7 +222,7 @@ HOWITWORKS = {
              ["Five or more Kerberos tickets requested with weak encryption", "Kerberoasting, an attack on service accounts", "One or two tickets with strong encryption are ordinary service access"],
              ["Someone added to Domain Admins, especially from a machine that is not a domain controller", "Privilege escalation", "Someone added to the ordinary Users group is routine onboarding"],
              ["A program starts listening on an unusual port", "Can be a hidden backdoor", "A vendor agent using a high temporary port is normal"]]),
-  ("p", "**Where these checks apply.** Today the built-in checks cover Windows events, as recorded by Sysmon or the Windows security log. For alerts from Okta, AWS, Google Cloud or Linux hosts, Hydra relies on the AI model and the evidence it gathers, because we have not yet written built-in checks for them. We are adding them, and we will say so here when they exist."),
+  ("p", "**Where these checks apply.** Today the built-in checks cover Windows events (Sysmon and the Windows security log), sign-in and account events from Okta, Microsoft Entra ID and Google Workspace, findings from AWS GuardDuty and Google Cloud Security Command Center, and single network connections reported by Suricata, Zeek or a firewall. The network checks look at one connection at a time, for example an address on the internet reaching a computer's remote desktop. For Linux hosts Hydra relies on the AI model and the evidence it gathers, because we have not yet written built-in checks for them."),
 
   ("h2", "3. How the verdict is made"),
   ("p", "There are three verdicts: **attack** (a true positive), **harmless** (a false positive), and **needs a person** (needs context). The AI model proposes one. Hydra's rules then check it."),
@@ -273,10 +273,10 @@ HOWITWORKS = {
 
   ("h2", "9. What Hydra does not do yet"),
   ("ul", [
-    "The built-in checks cover Windows events only.",
+    "The built-in checks do not cover Linux hosts yet. The network checks look at one connection at a time: they cannot yet see a pattern across many alerts, such as a computer calling the same address at a steady rhythm.",
     "Hydra can run read-only searches of a tool you have connected, during an investigation and in a threat hunt, but only if you switch them on. They are off by default, each one has its own limits and hourly budget, every search is recorded with a SHA-256 of what came back, and the kill switch stops all of them. Today this covers Wazuh. The AI model picks from fixed searches and never writes a query. We have built and tested this, and no customer's systems have been searched with it, because we have no customers.",
     "The lookups described in section 7 are on only for the providers you set up. We have not used them on any customer's alerts.",
-    "Our latest lab test used Qwen3.8-27B with engine v2 on 277 recorded cases. Engine v2 is not enabled in production; the program-evidence result is an upper bound, not a production estimate. [Read it in full](/pages/our-test-results.html).",
+    "Our latest lab test used Qwen3.8-27B with engine v2 on 277 recorded cases. Production now runs engine v2, but not that model, so the program-evidence result is an upper bound, not a production estimate. [Read it in full](/pages/our-test-results.html).",
     "We have no customers yet.",
     "Today we host Hydra (section 8, type 1). Deployment inside your own environment, and the split option (types 2 and 3), are what we are building towards and piloting, not running for a customer yet.",
     "Today we do not run your security monitoring. Your analysts do. Running it for you as a licensed service is the plan, and it waits for our licence.",
@@ -286,7 +286,7 @@ HOWITWORKS = {
   ("p", "These are plans, not features, and we are not giving dates."),
   ("ul", [
     "Read-only searches of Microsoft Defender and CrowdStrike Falcon, in the same way as Wazuh today.",
-    "Built-in checks for identity and cloud alerts.",
+    "Built-in checks for Linux hosts, and network checks that look across alerts (a steady rhythm to one address, or one computer reaching many others).",
     "Threat hunts that run on a schedule you choose. Today the only automatic hunt is the hourly check of a threat feed you provide.",
     "An operated service: once we hold our licence, we plan to run Hydra for you, with our analysts handling the alerts that need a person.",
   ]),
@@ -305,7 +305,7 @@ RESULTS = {'file': 'our-test-results',
              'accuracy score.'),
             ('small',
              'Latest Qwen runs measured 25 October 2026; earlier comparison reported 17 October 2026. These are '
-             'Hydra system results unless marked model-only. Engine v2 is not enabled in production.'),
+             'Hydra system results unless marked model-only. Production now runs engine v2, but not these models.'),
             ('h2', 'Qwen and Foundation-Sec on the same 277 cases'),
             ('p',
              'These engine v2 runs used the same 26 attacks and 251 harmless alerts, with behaviour rules and guards enabled. '
@@ -391,7 +391,7 @@ RESULTS = {'file': 'our-test-results',
               "**Each configuration was run once.** We have not measured Qwen's variation across repeated runs here.",
               '**It is not a bank burst test.** These counts do not establish production capacity, response-time guarantees or '
               'cost per customer.',
-              '**It is not the production configuration.** Engine v2 remains disabled in production, and the Qwen GPU stays off '
+              '**It is not the production configuration.** Production now runs engine v2, but the Qwen GPU stays off '
               'unless a separate run is requested.']),
             ('h2', 'What comes next'),
             ('p',

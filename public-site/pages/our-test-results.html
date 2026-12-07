@@ -30,7 +30,7 @@
 <section class="hero"><div class="wrap narrow">
 <h1>Our model comparisons</h1>
 <p class="lead">We tested Hydra with Qwen3.8-27B, Foundation-Sec 8B and Granite 4.1 3B. Below are the comparisons on matching cases, followed by the earlier 42-alert test. Different case sets and engine versions cannot be ranked as one accuracy score.</p>
-<p class="note">Latest Qwen runs measured 25 October 2026; earlier comparison reported 17 October 2026. These are Hydra system results unless marked model-only. Engine v2 is not enabled in production.</p>
+<p class="note">Latest Qwen runs measured 25 October 2026; earlier comparison reported 17 October 2026. These are Hydra system results unless marked model-only. Production now runs engine v2, but not these models.</p>
 </div></section>
 <section class="sec"><div class="wrap narrow">
 <h2>Qwen and Foundation-Sec on the same 277 cases</h2>
@@ -62,7 +62,7 @@
 </div></section>
 <section class="sec"><div class="wrap narrow">
 <h2>What these results do not prove</h2>
-<ul><li><strong>Zero observed errors is not a guarantee.</strong> There are only 26 attack cases. No attacks dismissed in this sample does not establish a zero dismissal rate in use.</li><li><strong>This is a narrow lab test.</strong> It does not establish performance across other attack families, operating systems, cloud alerts or customer environments.</li><li><strong>These are system results.</strong> The model, behaviour rules and guards work together. The counts should not be presented as Qwen's standalone accuracy.</li><li><strong>It is not an independent evaluation.</strong> The team prepared the cases and labels. External relabelling and adversarial review are still needed.</li><li><strong>Each configuration was run once.</strong> We have not measured Qwen's variation across repeated runs here.</li><li><strong>It is not a bank burst test.</strong> These counts do not establish production capacity, response-time guarantees or cost per customer.</li><li><strong>It is not the production configuration.</strong> Engine v2 remains disabled in production, and the Qwen GPU stays off unless a separate run is requested.</li></ul>
+<ul><li><strong>Zero observed errors is not a guarantee.</strong> There are only 26 attack cases. No attacks dismissed in this sample does not establish a zero dismissal rate in use.</li><li><strong>This is a narrow lab test.</strong> It does not establish performance across other attack families, operating systems, cloud alerts or customer environments.</li><li><strong>These are system results.</strong> The model, behaviour rules and guards work together. The counts should not be presented as Qwen's standalone accuracy.</li><li><strong>It is not an independent evaluation.</strong> The team prepared the cases and labels. External relabelling and adversarial review are still needed.</li><li><strong>Each configuration was run once.</strong> We have not measured Qwen's variation across repeated runs here.</li><li><strong>It is not a bank burst test.</strong> These counts do not establish production capacity, response-time guarantees or cost per customer.</li><li><strong>It is not the production configuration.</strong> Production now runs engine v2, but the Qwen GPU stays off unless a separate run is requested.</li></ul>
 </div></section>
 <section class="sec"><div class="wrap narrow">
 <h2>What comes next</h2>
