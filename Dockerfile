@@ -1,4 +1,4 @@
-FROM node:18-slim
+FROM node:24-slim
 WORKDIR /app
 COPY backend/package*.json ./backend/
 RUN cd backend && npm install --omit=dev
