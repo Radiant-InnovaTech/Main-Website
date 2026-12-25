@@ -12,15 +12,15 @@ def privacy(analytics_on):
         cookies += (" We plan to add website analytics that we host ourselves and that works without cookies. We will update this notice before we turn it on.")
     return {"file": "pages/privacy.html", "path": "/pages/privacy.html",
  "title": "Privacy notice | Hydra",
- "description": "What personal data Radiant InnovaTech collects through this website and through Hydra, why, who sees it, how long we keep it, and your rights.",
+ "description": "What personal data we collect through this website and through the Hydra platform, why, who sees it, how long we keep it, and your rights.",
  "legal_review": True,
  "blocks": [
   ("h1", "Privacy notice"),
-  ("lead", "This notice explains what personal data Radiant InnovaTech collects, why, who sees it, how long we keep it, and what rights you have under Ghana's Data Protection Act, 2012 (Act 843). It covers this website and, once your organisation gives you an account, Hydra itself."),
+  ("lead", "This notice explains what personal data we collect, why, who sees it, how long we keep it, and what rights you have under Ghana's Data Protection Act, 2012 (Act 843). It covers this website and, once your organisation gives you an account, Hydra itself."),
   ("small", "Effective 25 November 2026. Version 1.1. Version 1.1 adds the reputation, domain-age and threat-feed providers to sections 4, 6 and 7."),
 
   ("h2", "1. Who we are"),
-  ("p", "Radiant InnovaTech makes Hydra, software that investigates security alerts. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
+  ("p", "We make Hydra, software that investigates security alerts. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
   ("p", "For the data in section 2 we decide how it is used, so we are the data controller. For the security alerts an organisation sends into Hydra (section 4), that organisation decides how the data is used and we process it for them, so they are the controller and we are the processor. Hydra is in our lab today and has no customers yet."),
   ("p", "**Registration.** We are not yet registered with Ghana's Data Protection Commission as a data controller. Registering is one of our next steps. The early access and contact forms collect the details described in section 2. If you write or call us, we use what you send only to reply."),
 
@@ -45,12 +45,12 @@ def privacy(analytics_on):
   ("p", "If you think your data is in an alert, ask your employer or the organisation that runs the security tool, because it controls that data. If you contact us, we will pass your request to them."),
 
   ("h2", "5. How Hydra uses artificial intelligence"),
-  ("p", "Hydra uses AI models to read alert text, explain what may have happened and suggest what a person should do. When model processing is enabled, Radiant operates an open model inside its Google Cloud environment. We do not use Google Vertex AI or another hosted model provider for alert processing. Hydra is advice-only: it recommends and a person decides. It does not make decisions about individuals by automatic means alone and it does not act on a customer's systems. AI results can be wrong, which is why a person reviews them."),
+  ("p", "Hydra uses AI models to read alert text, explain what may have happened and suggest what a person should do. When model processing is enabled, we operate an open model inside our Google Cloud environment. We do not use Google Vertex AI or another hosted model provider for alert processing. Hydra is advice-only: it recommends and a person decides. It does not make decisions about individuals by automatic means alone and it does not act on a customer's systems. AI results can be wrong, which is why a person reviews them."),
 
   ("h2", "6. Who we share data with"),
   ("p", "We do not sell personal data. We share it only with these recipients, and only as far as they need it."),
   ("table", [["Recipient", "What for", "Where"],
-             ["Google Cloud", "Hosting this website, Hydra, our databases and backups, and the open AI models that Radiant operates.", "United States, unless a customer's agreement says otherwise"],
+             ["Google Cloud", "Hosting this website, Hydra, our databases and backups, and the open AI models that we operate.", "United States, unless a customer's agreement says otherwise"],
              ["Google Fonts", "Delivering this website's fonts to your browser, so Google receives your IP address when a page loads.", "United States"],
              ["Cloudflare", "Checking that our early access and contact forms are sent by a person and not an automated program. On pages with a form, the check runs in your browser and Cloudflare receives your IP address and details of your browser and device. It sets no cookies.", "United States"],
              ["Brevo", "Sending the email that tells us someone has used a form, and our replies.", "European Union"],
@@ -90,7 +90,7 @@ def privacy(analytics_on):
   ("p", "We will update this notice when what we do changes and say at the top when it was last updated. If a change is important, we will tell the people affected directly."),
 
   ("h2", "13. Contact"),
-  ("p", "Radiant InnovaTech, Accra, Ghana. Email: privacy@radiantinnovatech.com."),
+  ("p", "Hydra, Accra, Ghana. Email: privacy@radiantinnovatech.com."),
   ("small", "Last updated: 25 November 2026. Owner: Priscilla Anane. This notice has not yet been reviewed by a Ghanaian lawyer."),
  ]}
 
@@ -105,7 +105,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
   ("small", "Effective 21 October 2026. Version 1.0."),
 
   ("h2", "1. Who we are"),
-  ("p", "This website belongs to Radiant InnovaTech, a company incorporated in Ghana and based in Accra." + company.DETAILS),
+  ("p", "This website belongs to Hydra, a company incorporated in Ghana and based in Accra." + company.DETAILS),
 
   ("h2", "2. Using this website"),
   ("p", "You may read it, link to it and share its pages. Please do not copy the site as a whole, scrape it at volume, try to break into it or overload it, or use it to send us anything unlawful."),
@@ -117,7 +117,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
   ("p", "We try to keep the site correct, and we say on each page when it was last reviewed. We can still be wrong, and we may change the site without notice. Please check anything that matters with us before you rely on it."),
 
   ("h2", "5. Our content"),
-  ("p", "The text, diagrams, screenshots, name and logo on this site belong to Radiant InnovaTech or are used with permission. You may quote short extracts if you link back to the page you took them from. For anything more, ask us first."),
+  ("p", "The text, diagrams, screenshots, name and logo on this site belong to Hydra or are used with permission. You may quote short extracts if you link back to the page you took them from. For anything more, ask us first."),
 
   ("h2", "6. Links to other sites"),
   ("p", "We link to other websites. We do not control them and we are not responsible for what they say or do."),

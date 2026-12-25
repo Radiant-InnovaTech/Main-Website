@@ -18,9 +18,9 @@ def plain(t):
 
 def organization():
     legal = {"legalName": company.NAME, "identifier": company.NUMBER} if company.DONE else {}
-    return {**legal, "@type": "Organization", "@id": ORG, "name": "Radiant InnovaTech", "url": SITE + "/",
+    return {**legal, "@type": "Organization", "@id": ORG, "name": "Hydra", "url": SITE + "/",
             "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/apple-touch-icon.png"},
-            "description": "Radiant InnovaTech builds Hydra, an AI analyst for security teams, in Accra, Ghana.",
+            "description": "Hydra builds an AI analyst for security teams, in Accra, Ghana.",
             "address": {"@type": "PostalAddress", "addressLocality": "Accra", "addressCountry": "GH"},
             "contactPoint": [{"@type": "ContactPoint", "contactType": "sales", "email": "samuelmaclar@radiantinnovatech.com", "telephone": "+233504555100", "availableLanguage": "en"},
                              {"@type": "ContactPoint", "contactType": "security", "email": "security@radiantinnovatech.com", "availableLanguage": "en"}]}
@@ -31,7 +31,7 @@ def json_ld(p, founders=()):
     page = {"@type": kind, "@id": url + "#page", "url": url, "name": p["title"], "description": p["description"], "inLanguage": "en",
             "isPartOf": {"@id": WEB}, "publisher": {"@id": ORG}, "dateModified": PAGES_UPDATED}
     org = organization()
-    graph = [org, {"@type": "WebSite", "@id": WEB, "url": SITE + "/", "name": "Hydra", "alternateName": ["Hydra by Radiant InnovaTech"], "publisher": {"@id": ORG}, "inLanguage": "en"}, page]
+    graph = [org, {"@type": "WebSite", "@id": WEB, "url": SITE + "/", "name": "Hydra", "publisher": {"@id": ORG}, "inLanguage": "en"}, page]
     if path == "/":
         page["about"] = {"@id": APP}
         graph.append({"@type": "SoftwareApplication", "@id": APP, "name": "Hydra", "applicationCategory": "SecurityApplication", "operatingSystem": "Web",

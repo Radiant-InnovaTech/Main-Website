@@ -1,5 +1,5 @@
 """The company's registered details. Fill these in from the certificate of incorporation, then rebuild.
-The pages already say Radiant InnovaTech is incorporated (Samuel, 25 December 2026: papers filed, and this version goes
+The pages already say we are incorporated (Samuel, 25 December 2026: papers filed, and this version goes
 live only once incorporation is done). Until all three are filled, every page that says so carries a hidden marker,
 scripts/check-site.js reports it, and deploy-gcp.sh refuses to run."""
 NAME = ""     # the exact registered name

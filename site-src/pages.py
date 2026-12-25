@@ -40,7 +40,7 @@ HOME = {
 
   ("h2", "Who runs it"),
   ("p", "Today you run Hydra. Your analysts read what it writes and decide. That is how we are testing it."),
-  ("p", "The plan is for us to run it for you. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to has to be run by a company accredited by the Cyber Security Authority and owned mostly by Ghanaians. So we are not planning to sell you software and step back. Radiant is incorporated in Ghana, and that licence is one of our next steps. Hydra will do the first look at every alert, and our analysts will handle the ones that need a person."),
+  ("p", "The plan is for us to run it for you. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to has to be run by a company accredited by the Cyber Security Authority and owned mostly by Ghanaians. So we are not planning to sell you software and step back. We are incorporated in Ghana, and that licence is one of our next steps. Hydra will do the first look at every alert, and our analysts will handle the ones that need a person."),
   ("p", "It would come as one annual subscription, set by your institution's Bank of Ghana tier, covering the software, the operation and the reports the regulator asks for. We have not fixed prices, and nobody pays us yet."),
   ("small", "This is our reading of the directive. A Ghanaian lawyer has not checked it yet. [How we handle licensing](/pages/security.html)"),
 
@@ -162,7 +162,7 @@ SECURITY = {
     "**Recovery drills.** We will test a restore from backup into a clean database at least twice a year. The first drill is scheduled.",
     "**Mandatory second review** of every code change, and automated checks on every pull request.",
     "**Dependency updates.** We audit dependencies on each release and are completing an update of our main framework and database packages.",
-    "**Our licence.** We are preparing our application to Ghana's Cyber Security Authority for the licence to provide managed cybersecurity services, because we plan to run Hydra for customers ourselves. Radiant InnovaTech is incorporated in Ghana, and this is one of our next steps.",
+    "**Our licence.** We are preparing our application to Ghana's Cyber Security Authority for the licence to provide managed cybersecurity services, because we plan to run Hydra for customers ourselves. We are incorporated in Ghana, and this is one of our next steps.",
     "**Data protection registration.** We are not yet registered with Ghana's Data Protection Commission. That is our other next step.",
   ]),
 
@@ -177,17 +177,17 @@ SECURITY = {
 
   ("h2", "Where your data goes"),
   ("table", [["Provider", "What it does", "Where"],
-             ["Google Cloud", "Hosts Hydra, its database, storage, backups and Radiant-operated AI models", "United States (Iowa)"],
+             ["Google Cloud", "Hosts Hydra, its database, storage, backups and the AI models we operate", "United States (Iowa)"],
              ["Clerk", "Sign-in and accounts", "United States"],
              ["Brevo", "Email notifications, only if enabled", "European Union"],
              ["mNotify", "Text-message notifications, only if enabled", "Ghana"],
              ["AbuseIPDB, VirusTotal, Tenable", "Reputation lookups, only for the providers you set up. AbuseIPDB and VirusTotal are sent public IP addresses (VirusTotal also domain names and file hashes), never a private address. Tenable is sent the name or address of a host on the alert", "United States"],
              ["rdap.org and domain registries", "Domain registration date. Domain names found on alerts are sent. On by default; a workspace can switch it off in Settings", "Worldwide (each registry is run in its own country)"]]),
-  ("p", "If you give Hydra the address of a threat feed, it fetches that list about once an hour. Only that request is sent to the feed's host, and nothing from your workspace goes with it. We do not use Google Vertex AI. When model processing is enabled, the model runs inside Radiant's Google Cloud environment. We will tell you 14 days before we add another provider that handles your data."),
+  ("p", "If you give Hydra the address of a threat feed, it fetches that list about once an hour. Only that request is sent to the feed's host, and nothing from your workspace goes with it. We do not use Google Vertex AI. When model processing is enabled, the model runs inside our Google Cloud environment. We will tell you 14 days before we add another provider that handles your data."),
 
   ("h2", "Licensing, stated plainly"),
   ("p", "We plan to run Hydra for customers ourselves, under a licence from Ghana's Cyber Security Authority for managed cybersecurity services. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to must be run by a company accredited by the Authority and owned mostly by Ghanaians. That is why we will be the operator and not only the software maker. This is our reading, and a Ghanaian lawyer has not checked it yet."),
-  ("p", "Where we are: Radiant InnovaTech is incorporated in Ghana. Our next steps are registering with the Data Protection Commission and applying for this licence. We do not hold the licence. Free, advice-only shadow evaluations can start now: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service for a customer until we are licensed. Today we do not run anyone's security operations centre."),
+  ("p", "Where we are: we are incorporated in Ghana. Our next steps are registering with the Data Protection Commission and applying for this licence. We do not hold the licence. Free, advice-only shadow evaluations can start now: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service for a customer until we are licensed. Today we do not run anyone's security operations centre."),
 
   ("h2", "Report a problem"),
   ("p", "To report a vulnerability or ask a security question, write to security@radiantinnovatech.com. We reply within two business days and will not take action against anyone who reports in good faith."),
@@ -478,11 +478,11 @@ RESULTS = {'file': 'our-test-results',
 
 ABOUT = {
  "file": "about",
- "title": "About Radiant InnovaTech, the team behind Hydra",
+ "title": "About Hydra: four people building an AI analyst in Accra",
  "description": "Four people in Accra building an AI analyst for security teams. Who we are, what we believe, and what we have not done yet.",
  "blocks": [
   ("h1", "We are four people from Ghana who think analysts deserve better tools."),
-  ("lead", "Hydra is built by Radiant InnovaTech in Accra. Here is who we are, what we believe, and what we have not done yet."),
+  ("lead", "We build Hydra in Accra. Here is who we are, what we believe, and what we have not done yet."),
 
   ("h2", "Why we are building this"),
   ("p", "We met on a security internship at Telecel Ghana. We saw how much of an analyst's day goes on alerts that turn out to be nothing, and how hard it is to show afterwards why a call was made. We built Hydra to do the first pass and to show its working."),
@@ -518,7 +518,7 @@ ABOUT = {
   ("p", "We are working on each of these. We will update this list as they change."),
 
   ("h2", "The company"),
-  ("p", "Radiant InnovaTech is incorporated in Ghana and based in Accra." + company.DETAILS),
+  ("p", "Hydra is incorporated in Ghana and based in Accra." + company.DETAILS),
   ("cta", "Talk to us", "/pages/contact.html"),
   ("small", "Last reviewed: 21 October 2026 by Samuel Maclar. Each founder has read their own entry."),
  ]}
@@ -537,7 +537,7 @@ CONTACT = {
     ("Your role", "role", "text", True, None),
     ("How does your team monitor today?", "monitoring", "select", False, ["Wazuh", "Splunk", "Microsoft (Defender or Sentinel)", "CrowdStrike", "Another tool", "We do not yet", "Not sure"]),
     ("Anything you want us to know (optional)", "message", "textarea", False, None),
-    ("I agree that Radiant InnovaTech may contact me about this request. We use your details only to reply. [Privacy Policy](/pages/privacy.html)", "consent", "checkbox", True, None),
+    ("I agree that Hydra may contact me about this request. We use your details only to reply. [Privacy Policy](/pages/privacy.html)", "consent", "checkbox", True, None),
   ], "Send", True),
   ("state", "success", "Thank you. We have your note and will reply within two working days. If it is urgent, call 050 455 5100."),
   ("state", "error", "That did not send. Please try again, or write to samuelmaclar@radiantinnovatech.com."),

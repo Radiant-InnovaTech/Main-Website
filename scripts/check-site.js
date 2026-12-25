@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..', 'public-site');
 const BANNED = [
   'In-VPC', 'in-VPC', 'WORM', 'HIPAA', 'HSM-', 'constellation', 'Constellation', 'reasoning core', 'operational intelligence',
   'persistent operational memory', 'Blueprint Demo', '<1 min', '< 1 min', 'under 60 seconds', '97.3%', '1.2M events', 'SOC 2 Type II',
-  'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant Nexus',
+  'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant', 'InnovaTech', 'Innovatech', 'Nexus', // the old names; the domain is lower case, so it passes
 ];
 const SITE = 'https://radiantinnovatech.com';
 const failures = { company: [], seo: [], placeholders: [], legal: [], claims: [], links: [], structure: [], voice: [] };
@@ -38,8 +38,6 @@ for (const f of texts) {
   if (/LEGAL-REVIEW-PENDING/.test(t)) failures.legal.push(`${rel(f)}: waiting for legal review`);
   if (/INCORPORATION-DETAILS-PENDING/.test(t)) failures.company.push(`${rel(f)}: says we are incorporated; fill in site-src/company.py first`);
   for (const b of BANNED) {
-    // llms.txt may say the product was previously called Radiant Nexus
-    if (b === 'Radiant Nexus' && f.endsWith('llms.txt')) continue;
     if (t.includes(b)) failures.claims.push(`${rel(f)}: contains "${b}"`);
   }
   if (f.endsWith('.html') && /—/.test(t)) failures.voice.push(`${rel(f)}: contains an em dash`);

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the static pages for the Radiant InnovaTech website from the reviewed copy in pages.py.
+"""Builds the static pages for the Hydra website from the reviewed copy in pages.py.
 Usage: python3 build_site.py /path/to/Main-Website
 Writes into <repo>/public-site/. Placeholders written as [[like this]] are rendered as visible
 yellow marks and the site check (scripts/check-site.js) fails until every one is replaced."""
@@ -41,7 +41,7 @@ SOLUTIONS = {"file": "pages/solutions.html", "path": "/pages/solutions.html",
   ("h2", "Banks, payment companies and fintechs"),
   ("p", "You run a small security team, or you do not have one. You may already collect alerts from tools such as Wazuh or Microsoft Defender. The Bank of Ghana's 2026 cybersecurity directive expects you to detect threats and respond to them. Hydra gives your team a first pass on every alert, and an evidence trail your auditors can follow. Once we hold our licence, we plan to run it for you. Today we host Hydra and your alerts are pushed to us; running it inside your own environment, or split between the two, is what we are building towards. [The three deployment types](/pages/how-it-works.html#deployment-types)."),
   ("h2", "Licensed cyber firms"),
-  ("p", "If you run monitoring for clients, Hydra can be the first pass your analysts review. Today Hydra is a platform, and your analysts run the monitoring. Radiant does not run a customer's security operations centre yet. We plan to, once we are licensed, so tell us how you would want to work with us."),
+  ("p", "If you run monitoring for clients, Hydra can be the first pass your analysts review. Today Hydra is a platform, and your analysts run the monitoring. We do not run a customer's security operations centre yet. We plan to, once we are licensed, so tell us how you would want to work with us."),
   ("h2", "What Hydra recognises today"),
   ("p", "These examples come straight from the checks Hydra runs. Each has an attack and a harmless look-alike."),
   ("ol", [
@@ -171,7 +171,7 @@ FOOTER = '''<footer class="site-footer"><div class="wrap">
 <div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Talk to us</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/pages/privacy.html">Privacy notice</a></li><li><a href="/pages/terms.html">Terms of use</a></li><li><a href="/.well-known/security.txt">Report a vulnerability</a></li></ul></div>
 </div>
-<p class="copy">&copy; 2026 Radiant InnovaTech</p>
+<p class="copy">&copy; 2026 Hydra</p>
 </div></footer>'''
 
 FORM_JS = '''<script>

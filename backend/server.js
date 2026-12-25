@@ -385,9 +385,9 @@ A founder will write to you at this address. If you have a question before then,
 
 How we work with a new team: https://radiantinnovatech.com/pages/working-with-us.html
 
-Radiant InnovaTech, Accra, Ghana`;
+Hydra, Accra, Ghana`;
   return {
-    from:    `"Radiant InnovaTech" <${SMTP_FROM}>`,
+    from:    `"Hydra" <${SMTP_FROM}>`,
     to:      entry.email,
     subject: 'You are on the Hydra early access list',
     html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Hydra early access</title></head>
@@ -399,7 +399,7 @@ Radiant InnovaTech, Accra, Ghana`;
 <p>We are talking to two to four security teams about a free six-week shadow evaluation: Hydra reads your alerts, records what it would conclude, and changes nothing. We cannot give you a start date yet. Free shadow evaluations can start before we are licensed: in our view they are not a licensed service, because they are not provided for reward, and we are confirming this with our lawyer.</p>
 <p>A founder will write to you at this address. If you have a question before then, reply to this email.</p>
 <p><a href="https://radiantinnovatech.com/pages/working-with-us.html" style="color:#02727A;">How we work with a new team</a></p>
-<p style="font-size:12px;color:#4A5B6B;margin-top:24px;">Radiant InnovaTech, Accra, Ghana</p>
+<p style="font-size:12px;color:#4A5B6B;margin-top:24px;">Hydra, Accra, Ghana</p>
 </div></body></html>`,
     text,
   };
@@ -460,7 +460,7 @@ function buildTeamNotificationEmail(entry) {
     ${entry.use_case ? `<div class="uc-label">Use Case / Notes</div><div class="uc">${escHtml(entry.use_case)}</div>` : ''}
     <a class="cta" href="https://radiantinnovatech.com/admin/" target="_blank">View in Admin Dashboard →</a>
   </div>
-  <div class="footer">Radiant InnovaTech website · Auto-generated notification</div>
+  <div class="footer">Hydra website · Auto-generated notification</div>
 </div>
 </body>
 </html>`,
@@ -494,19 +494,19 @@ Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf 
 
 A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.
 
-Radiant InnovaTech, Accra, Ghana`;
+Hydra, Accra, Ghana`;
   return {
-    from:    `"Radiant InnovaTech" <${SMTP_FROM}>`,
+    from:    `"Hydra" <${SMTP_FROM}>`,
     to:      entry.email,
     subject: 'We have your Hydra pilot application',
     text,
-    html: `<p>Hello ${escHtml(entry.full_name)},</p><p>Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf of ${escHtml(entry.startup_name)}.</p><p>A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.</p><p style="font-size:12px;color:#4A5B6B">Radiant InnovaTech, Accra, Ghana</p>`,
+    html: `<p>Hello ${escHtml(entry.full_name)},</p><p>Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf of ${escHtml(entry.startup_name)}.</p><p>A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.</p><p style="font-size:12px;color:#4A5B6B">Hydra, Accra, Ghana</p>`,
   };
 }
 
 function buildOtpEmail(email, otp) {
   return {
-    from:    `"Radiant InnovaTech website admin" <${SMTP_FROM}>`,
+    from:    `"Hydra website admin" <${SMTP_FROM}>`,
     to:      email,
     subject: `Your admin login code: ${otp}`,
     html: `<!DOCTYPE html>
@@ -530,12 +530,12 @@ function buildOtpEmail(email, otp) {
 <div class="wrap">
   <div class="header"><h1>Admin Login Verification</h1></div>
   <div class="body">
-    <p class="note" style="margin-top:0;">Your one-time login code for the Radiant InnovaTech website admin dashboard:</p>
+    <p class="note" style="margin-top:0;">Your one-time login code for the Hydra website admin dashboard:</p>
     <div class="otp-box"><div class="otp">${otp}</div></div>
     <p class="note">This code expires in <strong style="color:#F1F5FB;">10 minutes</strong>. Do not share it with anyone.</p>
     <p class="note">If you did not request this code, ignore this email — your account is safe.</p>
   </div>
-  <div class="footer">Radiant InnovaTech · radiantinnovatech.com</div>
+  <div class="footer">Hydra · radiantinnovatech.com</div>
 </div>
 </body>
 </html>`,
@@ -1238,7 +1238,7 @@ app.use((err, req, res, _next) => {
 //  START
 // ─────────────────────────────────────────────────────────────────────────────
 const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[SERVER] Radiant InnovaTech website backend running in ${NODE_ENV} mode`);
+  console.log(`[SERVER] Hydra website backend running in ${NODE_ENV} mode`);
   console.log(`[SERVER] Listening on http://0.0.0.0:${PORT}`);
   console.log(`[SERVER] Health check: http://localhost:${PORT}/api/health`);
 });

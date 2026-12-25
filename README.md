@@ -1,8 +1,8 @@
-# Hydra website (Radiant InnovaTech)
+# Hydra website
 
-The public website for Hydra, the AI security analyst built by Radiant InnovaTech: https://www.radiantinnovatech.com
+The public website for Hydra, our AI security analyst: https://www.radiantinnovatech.com
 
-Hydra was previously called Radiant Nexus. Nothing here is the product itself; the platform lives in the `autonomous-ai-soc-copilot` repository.
+The company and the product are both called Hydra. Do not use the old names (Radiant Nexus, Radiant InnovaTech) in anything a visitor reads; only the domain, the email addresses and some cloud resource names still carry them. Nothing here is the product itself; the platform lives in the `autonomous-ai-soc-copilot` repository.
 
 ## How it is built
 
