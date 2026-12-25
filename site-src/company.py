@@ -1,0 +1,11 @@
+"""The company's registered details. Fill these in from the certificate of incorporation, then rebuild.
+The pages already say Radiant InnovaTech is incorporated (Samuel, 25 December 2026: papers filed, and this version goes
+live only once incorporation is done). Until all three are filled, every page that says so carries a hidden marker,
+scripts/check-site.js reports it, and deploy-gcp.sh refuses to run."""
+NAME = ""     # the exact registered name
+NUMBER = ""   # the company registration number
+ADDRESS = ""  # the registered office address
+
+DONE = bool(NAME and NUMBER and ADDRESS)
+MARKER = "INCORPORATION-DETAILS-PENDING"
+DETAILS = f" Registered name: {NAME}. Company number: {NUMBER}. Registered office: {ADDRESS}." if DONE else ""

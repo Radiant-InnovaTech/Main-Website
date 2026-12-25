@@ -2,6 +2,8 @@
 # ANALYTICS_ON is set by build_site.py. A draft for a Ghanaian lawyer to review: do not remove the
 # LEGAL-REVIEW-PENDING marker (legal_review) until they have.
 
+import company
+
 def privacy(analytics_on):
     cookies = ("This website sets no cookies. Hydra's sign-in uses the essential cookies of our sign-in provider, so you stay signed in and are protected against attacks. We use no advertising trackers anywhere, and no analytics or session recording inside Hydra, because its screens show our customers' confidential security information.")
     if analytics_on:
@@ -18,9 +20,9 @@ def privacy(analytics_on):
   ("small", "Effective 25 November 2026. Version 1.1. Version 1.1 adds the reputation, domain-age and threat-feed providers to sections 4, 6 and 7."),
 
   ("h2", "1. Who we are"),
-  ("p", "Radiant InnovaTech makes Hydra, software that investigates security alerts. We are based in Accra, Ghana. Company registration is in progress, and we will add the registered name, number and address here once we have them. You can reach us about privacy at privacy@radiantinnovatech.com."),
+  ("p", "Radiant InnovaTech makes Hydra, software that investigates security alerts. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
   ("p", "For the data in section 2 we decide how it is used, so we are the data controller. For the security alerts an organisation sends into Hydra (section 4), that organisation decides how the data is used and we process it for them, so they are the controller and we are the processor. Hydra is in our lab today and has no customers yet."),
-  ("p", "**Registration.** We are not yet registered with Ghana's Data Protection Commission as a data controller. The early access and contact forms collect the details described in section 2. If you write or call us, we use what you send only to reply."),
+  ("p", "**Registration.** We are not yet registered with Ghana's Data Protection Commission as a data controller. Registering is one of our next steps. The early access and contact forms collect the details described in section 2. If you write or call us, we use what you send only to reply."),
 
   ("h2", "2. What we collect, why and for how long"),
   ("p", "We collect only what we need. We rely on one or more of these grounds: you have consented, we need the data for a contract with you or your organisation, the law requires it, or we have a legitimate interest that does not override your rights (for example keeping this website secure)."),
@@ -103,7 +105,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
   ("small", "Effective 21 October 2026. Version 1.0."),
 
   ("h2", "1. Who we are"),
-  ("p", "This website belongs to Radiant InnovaTech, Accra, Ghana. Company registration is in progress, and we will add the registered name and number to our [Privacy notice](/pages/privacy.html) once we have them."),
+  ("p", "This website belongs to Radiant InnovaTech, a company incorporated in Ghana and based in Accra." + company.DETAILS),
 
   ("h2", "2. Using this website"),
   ("p", "You may read it, link to it and share its pages. Please do not copy the site as a whole, scrape it at volume, try to break into it or overload it, or use it to send us anything unlawful."),

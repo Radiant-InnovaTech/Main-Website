@@ -10,6 +10,12 @@ SERVICE="radiant-nexus-site"
 # Secret Manager as turnstile-secret-key. Until both exist the forms run without the check.
 TURNSTILE_SITE_KEY="0x4AAAAAAGVeWdPUJ_RHow2B"
 
+# The pages say the company is incorporated. They must not go live before that is true.
+if grep -rql "INCORPORATION-DETAILS-PENDING" public-site; then
+  echo "Not deploying: fill in site-src/company.py from the certificate of incorporation, then run python3 site-src/build_site.py" >&2
+  exit 1
+fi
+
 gcloud config set project "$PROJECT"
 
 EXTRA_ENV=""; EXTRA_SECRETS=""

@@ -6,6 +6,7 @@ require('dotenv').config();
 const express      = require('express');
 const cors         = require('cors');
 const helmet       = require('helmet');
+const compression  = require('compression');
 const morgan       = require('morgan');
 const { v4: uuidv4 } = require('uuid');
 const jwt          = require('jsonwebtoken');
@@ -159,6 +160,7 @@ app.use(cors({
   credentials: true,
 }));
 
+app.use(compression());
 app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
@@ -1185,6 +1187,15 @@ const MOVED = {
 };
 app.get(Object.keys(MOVED), (req, res) => res.redirect(301, MOVED[req.path]));
 
+// One address per page, so search engines do not split the site in two. The API and the admin panel are left alone.
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method) || /^\/(api|admin)(\/|$)/.test(req.path)) return next();
+  const home = req.path === '/index.html';
+  if (req.hostname !== 'www.radiantinnovatech.com' && !home) return next();
+  const url = home ? req.originalUrl.replace('/index.html', '/') : req.originalUrl;
+  res.redirect(301, req.hostname === 'www.radiantinnovatech.com' ? `https://radiantinnovatech.com${url}` : url);
+});
+
 // express.static skips dot-directories, so serve security.txt (RFC 9116) directly.
 app.get('/.well-known/security.txt', (_req, res) => {
   res.type('text/plain; charset=utf-8').sendFile(path.join(__dirname, '..', 'public-site', '.well-known', 'security.txt'));
@@ -1193,7 +1204,15 @@ app.get('/.well-known/security.txt', (_req, res) => {
 // The pilot form is reached only by link: tell search engines not to list it (the page says so too).
 app.use('/pilot', (_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 
-app.use(express.static(path.join(__dirname, '..', 'public-site')));
+// Pages are always re-checked. Files whose address carries a version (?v=) and fonts never change; other files keep for a day.
+app.use(express.static(path.join(__dirname, '..', 'public-site'), {
+  setHeaders: (res, file) => {
+    if (file.endsWith('404.html')) res.set('X-Robots-Tag', 'noindex');
+    if (/\.(html|txt|xml)$/.test(file)) res.set('Cache-Control', 'no-cache');
+    else if (file.endsWith('.woff2') || res.req.query.v) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    else res.set('Cache-Control', 'public, max-age=86400');
+  },
+}));
 app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1201,7 +1220,7 @@ app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 // ─────────────────────────────────────────────────────────────────────────────
 app.use((req, res) => {
   if (req.method === 'GET' && !req.path.startsWith('/api/')) {
-    return res.status(404).sendFile(path.join(__dirname, '..', 'public-site', 'index.html'));
+    return res.status(404).sendFile(path.join(__dirname, '..', 'public-site', '404.html'));
   }
   res.status(404).json({ error: `Endpoint not found: ${req.method} ${req.path}` });
 });

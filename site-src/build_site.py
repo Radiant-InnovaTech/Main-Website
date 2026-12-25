@@ -3,14 +3,15 @@
 Usage: python3 build_site.py /path/to/Main-Website
 Writes into <repo>/public-site/. Placeholders written as [[like this]] are rendered as visible
 yellow marks and the site check (scripts/check-site.js) fails until every one is replaced."""
-import html, json, re, os, sys
+import hashlib, html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home import home_body, dots, SETTINGS, SHARD, ARROW
+import company
+import seo
 from pages import HOME, WORKING, SECURITY, HOWITWORKS, RESULTS, ABOUT, CONTACT, EARLY
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "public-site")
-SITE = "https://radiantinnovatech.com"
 
 # The Axis Sprint pilot form. Its questions live in backend/pilot-form.json, which the server also reads to
 # check submissions. The page is reached only by link: it is not in the menu, the sitemap or llms.txt, and it
@@ -20,7 +21,7 @@ PILOT_PATH = "/pilot/axis-sprint/"
 with open(os.path.join(REPO, "backend", "pilot-form.json")) as fh:
     PILOT_SPEC = json.load(fh)
 
-# Switches. Both forms are enabled at Samuel's request while registration is pending; the backend
+# Switches. Both forms are enabled at Samuel's request while data protection registration is pending; the backend
 # also needs FORMS_ENABLED=true. Fill MATOMO_* when our own
 # Matomo server is running; the privacy notice then says so and the content security policy needs
 # MATOMO_URL set on the service too.
@@ -32,7 +33,7 @@ ANALYTICS_ON = bool(MATOMO_URL and MATOMO_SITE_ID)
 
 # ---------------------------------------------------------------------------------------- extra pages
 SOLUTIONS = {"file": "pages/solutions.html", "path": "/pages/solutions.html",
- "title": "Who Hydra is for | Hydra",
+ "title": "Alert triage for banks and fintechs in Ghana | Hydra",
  "description": "Hydra is for security teams in regulated Ghanaian institutions that collect alerts and do not have enough analysts to read them all.",
  "blocks": [
   ("h1", "Who Hydra is for"),
@@ -56,7 +57,7 @@ SOLUTIONS = {"file": "pages/solutions.html", "path": "/pages/solutions.html",
  ]}
 
 RESOURCES = {"file": "pages/resources.html", "path": "/pages/resources.html",
- "title": "Resources | Hydra",
+ "title": "Resources: tests, method and security | Hydra",
  "description": "What we have published about how Hydra works, how we tested it, and how we protect it.",
  "blocks": [
   ("h1", "Resources"),
@@ -87,6 +88,18 @@ PILOT = {"file": "pilot/axis-sprint/index.html", "path": PILOT_PATH, "noindex": 
   ("state", "error", "That did not send. Please try again, or write to samuelmaclar@radiantinnovatech.com."),
  ]}
 
+MISSING = {"file": "404.html", "path": "/404.html", "noindex": True, "missing": True,
+ "title": "Page not found | Hydra",
+ "description": "This page does not exist on the Hydra website. Links to the main pages are here.",
+ "blocks": [
+  ("h1", "This page does not exist"),
+  ("lead", "The link may be old, or the address may have a typo. These are the pages people usually want."),
+  ("link", "How Hydra investigates an alert", "/pages/how-it-works.html"),
+  ("link", "Our test results", "/pages/our-test-results.html"),
+  ("link", "Security and where we are", "/pages/security.html"),
+  ("link", "Talk to us", "/pages/contact.html"),
+ ]}
+
 from legal_pages import privacy as _privacy, TERMS
 PRIVACY = _privacy(ANALYTICS_ON)
 
@@ -104,6 +117,7 @@ PAGES = [
   dict(PRIVACY),
   dict(TERMS),
   dict(PILOT),
+  dict(MISSING),
 ]
 
 FORM_FIELDS = {  # page form id -> {our name: backend field}
@@ -347,22 +361,23 @@ def pilot_form_html(spec):
     f.append('<p><button class="btn btn-lg" type="submit">Send application</button></p></form>')
     return "\n".join(f)
 
+TEAM = "/assets/team/"
+FOUNDERS = [
+  ("Samuel N. K. A. Maclar", "Samuel N. K. A. Maclar, co-founder and CEO", "Cybersecurity, University of Mines and Technology. Full-stack, security and AI engineer. Leads product direction and fundraising, and built the investigation engine and the integrations with the team.", TEAM + "samuelmaclar.web.jpg"),
+  ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", "University of Ghana; machine learning certified. Owns the platform architecture, the infrastructure and the AI investigation core.", TEAM + "christandwamena.jpeg"),
+  ("Priscilla Anane", "Priscilla Anane, co-founder and CFO", "Banking and Finance, KNUST, on the investment-banking track, with experience at CAL Asset Management. Owns finance, modelling, runway and fundraising operations.", TEAM + "priscillaanane.jpeg"),
+  ("Jojo K. O. Boateng", "Jojo K. O. Boateng, co-founder and security lead", "Cybersecurity, University of Mines and Technology. Owns detection logic, threat modelling and the mapping to MITRE ATT&CK.", TEAM + "jojoboateng.jpeg"),
+]
+
 def about_blocks(blocks):
     """Replace the figure and the four h3+p founder entries on About with portraits."""
-    team = "/assets/team/"
-    founders = [
-      ("Samuel N. K. A. Maclar", "Samuel N. K. A. Maclar, co-founder and CEO", "Cybersecurity, University of Mines and Technology. Full-stack, security and AI engineer. Leads product direction and fundraising, and built the investigation engine and the integrations with the team.", team + "samuelmaclar.web.jpg"),
-      ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", "University of Ghana; machine learning certified. Owns the platform architecture, the infrastructure and the AI investigation core.", team + "christandwamena.jpeg"),
-      ("Priscilla Anane", "Priscilla Anane, co-founder and CFO", "Banking and Finance, KNUST, on the investment-banking track, with experience at CAL Asset Management. Owns finance, modelling, runway and fundraising operations.", team + "priscillaanane.jpeg"),
-      ("Jojo K. O. Boateng", "Jojo K. O. Boateng, co-founder and security lead", "Cybersecurity, University of Mines and Technology. Owns detection logic, threat modelling and the mapping to MITRE ATT&CK.", team + "jojoboateng.jpeg"),
-    ]
     out, skip = [], False
     for b in blocks:
         if b[0] == "figure": continue
         if b[0] == "h3": continue
         if b[0] == "p" and b[1].startswith(("Cybersecurity, University", "University of Ghana", "Banking and Finance")): continue
         out.append(b)
-        if b[0] == "h2" and b[1] == "The founders": out.append(("founders", founders))
+        if b[0] == "h2" and b[1] == "The founders": out.append(("founders", FOUNDERS))
     return out
 
 PAUSED_LEAD = "Write or call us. One of the founders reads every message and replies within two working days. If it helps, we will show you Hydra investigating a test alert, using data from our lab."
@@ -371,6 +386,10 @@ MATOMO_SNIPPET = ('<script>var _paq=window._paq=window._paq||[];_paq.push(["setD
   '_paq.push(["enableLinkTracking"]);(function(){var u="%s/";_paq.push(["setTrackerUrl",u+"matomo.php"]);_paq.push(["setSiteId","%s"]);'
   'var d=document,g=d.createElement("script"),s=d.getElementsByTagName("script")[0];g.async=true;g.src=u+"matomo.js";s.parentNode.insertBefore(g,s);})();</script>') % (MATOMO_URL.rstrip("/"), MATOMO_SITE_ID)
 
+def version(f):
+    """Changes when the file does, so browsers can keep it for a year."""
+    with open(os.path.join(OUT, f), "rb") as fh: return hashlib.sha256(fh.read()).hexdigest()[:10]
+
 def page_html(p):
     path = p["path"]
     blocks = about_blocks(p["blocks"]) if p["file"].endswith("pages/about.html") else p["blocks"]
@@ -378,24 +397,20 @@ def page_html(p):
         blocks = [("lead", PAUSED_LEAD) if x[0] == "lead" else x for x in blocks]
     q = dict(p, blocks=blocks)
     body = render_blocks(q)
-    title = html.escape(p["title"]); desc = html.escape(p["description"])
-    url = SITE + (path if path != "/" else "/")
     legal = "<!-- LEGAL-REVIEW-PENDING: remove this line when Priscilla and the lawyer have approved this page -->\n" if p.get("legal_review") else ""
+    if not company.DONE and "incorporated in Ghana" in body: legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
-<meta name="description" content="{desc}">
-{'<meta name="robots" content="noindex, nofollow">' + chr(10) if p.get("noindex") else ""}<link rel="canonical" href="{url}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/brand/og-image-light.png">
-<meta name="twitter:card" content="summary_large_image">
+{seo.head(p, FOUNDERS if path == "/pages/about.html" else ())}
+<meta name="theme-color" content="{"#04A5B1" if path == "/" else "#FFFFFF"}">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/css/site.css?v=20261225-redesign">
-<script src="/js/navigation.js" defer></script>
-<script src="/js/site.js?v=20261225" defer></script>
+<link rel="stylesheet" href="/css/site.css?v={version("css/site.css")}">
+<script src="/js/navigation.js?v={version("js/navigation.js")}" defer></script>
+<script src="/js/site.js?v={version("js/site.js")}" defer></script>
 </head>
 <body class="{body_class(p)}">
 {legal}{header(path)}
@@ -414,3 +429,6 @@ for p in PAGES:
     os.makedirs(os.path.dirname(dest), exist_ok=True)
     open(dest, "w").write(page_html(p))
     print("wrote", p["file"])
+
+open(os.path.join(OUT, "sitemap.xml"), "w").write(seo.sitemap(PAGES))
+print("wrote sitemap.xml")

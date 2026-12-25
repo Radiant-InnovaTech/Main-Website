@@ -1,8 +1,10 @@
 # The words on the site, in one place. Edit here, then run: python3 site-src/build_site.py
 # Inline link syntax: [text](href). Placeholders to fill: [[like this]].
+import company
+
 HOME = {
  "file": "home",
- "title": "Hydra | An AI analyst for your security team",
+ "title": "Hydra | AI security analyst for Ghana's banks and fintechs",
  "description": "Hydra investigates each security alert, shows its evidence, and never acts without a person's approval. Built in Accra for Ghana's regulated institutions.",
  "blocks": [
   ("eyebrow", "Built in Accra for Ghana's regulated institutions"),
@@ -38,7 +40,7 @@ HOME = {
 
   ("h2", "Who runs it"),
   ("p", "Today you run Hydra. Your analysts read what it writes and decide. That is how we are testing it."),
-  ("p", "The plan is for us to run it for you. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to has to be run by a company accredited by the Cyber Security Authority and owned mostly by Ghanaians. So we are not planning to sell you software and step back. Radiant is preparing to apply for that licence. Hydra will do the first look at every alert, and our analysts will handle the ones that need a person."),
+  ("p", "The plan is for us to run it for you. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to has to be run by a company accredited by the Cyber Security Authority and owned mostly by Ghanaians. So we are not planning to sell you software and step back. Radiant is incorporated in Ghana, and that licence is one of our next steps. Hydra will do the first look at every alert, and our analysts will handle the ones that need a person."),
   ("p", "It would come as one annual subscription, set by your institution's Bank of Ghana tier, covering the software, the operation and the reports the regulator asks for. We have not fixed prices, and nobody pays us yet."),
   ("small", "This is our reading of the directive. A Ghanaian lawyer has not checked it yet. [How we handle licensing](/pages/security.html)"),
 
@@ -67,8 +69,8 @@ HOME = {
 
 WORKING = {
  "file": "working-with-us",
- "title": "Working with us | Hydra",
- "description": "How we work with a new security team: a conversation, clear terms, a six-week shadow evaluation, a weekly comparison, and your decision. Free for our first evaluation partners.",
+ "title": "How a six-week shadow evaluation works | Hydra",
+ "description": "A conversation, clear terms, a six-week shadow evaluation, a weekly comparison, then your decision. Free for our first evaluation partners.",
  "blocks": [
   ("h1", "Working with us"),
   ("lead", "We are early, so we work closely with each team. Here is what happens, in order."),
@@ -104,7 +106,7 @@ WORKING = {
 
 SECURITY = {
  "file": "security",
- "title": "Security and where we are | Hydra",
+ "title": "Security, data handling and licensing status | Hydra",
  "description": "How Hydra is built and protected, with every control marked in place, in progress or planned. We say plainly what we have not done yet.",
  "blocks": [
   ("h1", "How we keep Hydra safe, and where we are"),
@@ -160,7 +162,8 @@ SECURITY = {
     "**Recovery drills.** We will test a restore from backup into a clean database at least twice a year. The first drill is scheduled.",
     "**Mandatory second review** of every code change, and automated checks on every pull request.",
     "**Dependency updates.** We audit dependencies on each release and are completing an update of our main framework and database packages.",
-    "**Our licence.** We are preparing our application to Ghana's Cyber Security Authority for the licence to provide managed cybersecurity services, because we plan to run Hydra for customers ourselves. Company registration is almost complete, and the application follows it.",
+    "**Our licence.** We are preparing our application to Ghana's Cyber Security Authority for the licence to provide managed cybersecurity services, because we plan to run Hydra for customers ourselves. Radiant InnovaTech is incorporated in Ghana, and this is one of our next steps.",
+    "**Data protection registration.** We are not yet registered with Ghana's Data Protection Commission. That is our other next step.",
   ]),
 
   ("h2", "Planned, not yet started"),
@@ -184,7 +187,7 @@ SECURITY = {
 
   ("h2", "Licensing, stated plainly"),
   ("p", "We plan to run Hydra for customers ourselves, under a licence from Ghana's Cyber Security Authority for managed cybersecurity services. As we read the Bank of Ghana's 2026 directive, the security monitoring system an institution subscribes to must be run by a company accredited by the Authority and owned mostly by Ghanaians. That is why we will be the operator and not only the software maker. This is our reading, and a Ghanaian lawyer has not checked it yet."),
-  ("p", "Where we are: company registration is almost complete, and the licence application follows it. We do not hold the licence. Free, advice-only shadow evaluations can start now: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service for a customer until we are licensed. Today we do not run anyone's security operations centre."),
+  ("p", "Where we are: Radiant InnovaTech is incorporated in Ghana. Our next steps are registering with the Data Protection Commission and applying for this licence. We do not hold the licence. Free, advice-only shadow evaluations can start now: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service for a customer until we are licensed. Today we do not run anyone's security operations centre."),
 
   ("h2", "Report a problem"),
   ("p", "To report a vulnerability or ask a security question, write to security@radiantinnovatech.com. We reply within two business days and will not take action against anyone who reports in good faith."),
@@ -193,7 +196,7 @@ SECURITY = {
 
 HOWITWORKS = {
  "file": "how-it-works",
- "title": "How Hydra investigates an alert | Hydra",
+ "title": "How an AI analyst investigates a security alert | Hydra",
  "description": "What Hydra does with each security alert, what it checks, how the verdict is made, where your data goes, and where its limits are.",
  "blocks": [
   ("h1", "How Hydra investigates an alert"),
@@ -295,7 +298,7 @@ HOWITWORKS = {
  ]}
 
 RESULTS = {'file': 'our-test-results',
- 'title': 'Model comparison and test results | Hydra',
+ 'title': 'AI SOC test results and model comparison | Hydra',
  'description': 'Compare Hydra with Qwen3.8-27B, Foundation-Sec 8B and Granite 4.1 3B. Matched lab runs, earlier results, and '
                 'the limits of each test.',
  'blocks': [('h1', 'Our model comparisons'),
@@ -475,7 +478,7 @@ RESULTS = {'file': 'our-test-results',
 
 ABOUT = {
  "file": "about",
- "title": "About | Hydra",
+ "title": "About Radiant InnovaTech, the team behind Hydra",
  "description": "Four people in Accra building an AI analyst for security teams. Who we are, what we believe, and what we have not done yet.",
  "blocks": [
   ("h1", "We are four people from Ghana who think analysts deserve better tools."),
@@ -507,21 +510,22 @@ ABOUT = {
   ("h2", "What we have not done yet"),
   ("ul", [
     "We have no customers.",
-    "We do not yet have our Cyber Security Authority licence, and company registration is almost complete. We plan to run Hydra for customers ourselves, so we will apply for the licence once the company is registered. Free, advice-only shadow evaluations can start before then: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service until we are licensed.",
+    "We do not yet have our Cyber Security Authority licence. We plan to run Hydra for customers ourselves, so applying for it is one of our next steps. Free, advice-only shadow evaluations can start before then: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service until we are licensed.",
+    "We are not yet registered with Ghana's Data Protection Commission. That is our other next step.",
     "We do not hold ISO 27001 or SOC 2. Both are planned and not started.",
     "Nobody outside the company has tested our accuracy. [Our test results](/pages/our-test-results.html) say exactly what we have measured and what we have not.",
   ]),
   ("p", "We are working on each of these. We will update this list as they change."),
 
   ("h2", "The company"),
-  ("p", "Radiant InnovaTech, Accra, Ghana. Company registration is almost complete. We will add the registered name, number and address here once we have them."),
+  ("p", "Radiant InnovaTech is incorporated in Ghana and based in Accra." + company.DETAILS),
   ("cta", "Talk to us", "/pages/contact.html"),
   ("small", "Last reviewed: 21 October 2026 by Samuel Maclar. Each founder has read their own entry."),
  ]}
 
 CONTACT = {
  "file": "talk-to-us",
- "title": "Talk to us | Hydra",
+ "title": "Talk to the Hydra team in Accra, Ghana",
  "description": "Tell us how your security team works today. One of the founders replies within two working days.",
  "blocks": [
   ("h1", "Talk to us"),
@@ -557,8 +561,8 @@ CONTACT = {
 
 EARLY = {
  "file": "early-access",
- "title": "Early access | Hydra",
- "description": "We are talking to two to four security teams about a six-week shadow evaluation of Hydra, free for our first partners. Tell us who you are and we will be in touch.",
+ "title": "Early access to Hydra, the AI security analyst",
+ "description": "We are talking to two to four security teams about a six-week shadow evaluation of Hydra, free for our first partners. Tell us who you are.",
  "blocks": [
   ("h1", "Be one of our first evaluation partners"),
   ("lead", "We are talking to two to four security teams about a six-week shadow evaluation, free for our first partners. Tell us who you are and we will be in touch."),
