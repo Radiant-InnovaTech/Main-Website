@@ -73,3 +73,10 @@ test('pages are re-checked, versioned files and fonts are kept, and text is comp
   assert.doesNotMatch((await get('/css/site.css')).headers['cache-control'], /immutable/);
   assert.match((await get('/assets/fonts/archivo-latin.woff2')).headers['cache-control'], /immutable/);
 });
+
+test('the site may load its own fonts on any address it is served from, and other sites still may not call it', async () => {
+  const font = '/assets/fonts/archivo-latin.woff2';
+  assert.equal((await get(font, { host: 'preview.example', origin: 'https://preview.example' })).status, 200);
+  assert.equal((await get(font, { host: 'preview.example', origin: 'https://evil.example' })).status, 500);
+  assert.equal((await get(font, { host: 'preview.example', origin: 'null' })).status, 500);
+});

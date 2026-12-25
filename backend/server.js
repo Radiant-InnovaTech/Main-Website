@@ -150,15 +150,18 @@ app.use(helmet({
   },
 }));
 
-app.use(cors({
+app.use(cors((req, done) => done(null, {
   origin: (origin, cb) => {
     // Allow requests with no Origin (curl, Postman, server-to-server)
     if (!origin) return cb(null, true);
     if (ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+    // The site asking itself: browsers send Origin for fonts even then, and a preview address is not in the list.
+    let host; try { host = new URL(origin).hostname; } catch { /* not an address: refused below */ }
+    if (host && host === req.hostname) return cb(null, true);
     cb(new Error(`CORS: Origin ${origin} not allowed`));
   },
   credentials: true,
-}));
+})));
 
 app.use(compression());
 app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
