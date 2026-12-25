@@ -5,6 +5,7 @@ Writes into <repo>/public-site/. Placeholders written as [[like this]] are rende
 yellow marks and the site check (scripts/check-site.js) fails until every one is replaced."""
 import html, json, re, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from home import home_body, dots, SETTINGS, SHARD, ARROW
 from pages import HOME, WORKING, SECURITY, HOWITWORKS, RESULTS, ABOUT, CONTACT, EARLY
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -120,25 +121,26 @@ def inline(t):
     return t
 
 DIAGRAM = """<div class="investigation-flow" aria-label="From alert to analyst decision">
-<div class="flow-heading"><span class="flow-eyebrow">FROM ALERT TO DECISION</span><span class="flow-status">Advice-only today</span></div>
+<div class="flow-heading"><span class="flow-eyebrow">From alert to decision</span><span class="flow-status">Advice-only today</span></div>
 <ol class="flow-steps">
-<li><span class="flow-number" aria-hidden="true">01</span><div><h3>The alert arrives</h3><p>Your monitoring tools send an alert. Hydra keeps the original event.</p><span class="flow-detail">Original event preserved</span></div></li>
-<li><span class="flow-number" aria-hidden="true">02</span><div><h3>Hydra gathers evidence</h3><p>It checks the event and brings together relevant context.</p><span class="flow-detail">Event + related context</span></div></li>
-<li class="flow-check"><span class="flow-number" aria-hidden="true">03</span><div><h3>The verdict is checked</h3><p>The model proposes a verdict. Code checks the evidence and enforces the guards.</p><span class="flow-detail">Uncertain cases go to a person</span></div></li>
-<li><span class="flow-number" aria-hidden="true">04</span><div><h3>Your analyst decides</h3><p>Your team reviews the findings and carries out any action in its own tools.</p><span class="flow-detail">Human review before action</span></div></li>
+<li><span class="flow-number" aria-hidden="true">1</span><div><h3>The alert arrives</h3><p>Your monitoring tools send an alert. Hydra keeps the original event.</p><span class="flow-detail">Original event preserved</span></div></li>
+<li><span class="flow-number" aria-hidden="true">2</span><div><h3>Hydra gathers evidence</h3><p>It checks the event and brings together relevant context.</p><span class="flow-detail">Event + related context</span></div></li>
+<li class="flow-check"><span class="flow-number" aria-hidden="true">3</span><div><h3>The verdict is checked</h3><p>The model proposes a verdict. Code checks the evidence and enforces the guards.</p><span class="flow-detail">Uncertain cases go to a person</span></div></li>
+<li><span class="flow-number" aria-hidden="true">4</span><div><h3>Your analyst decides</h3><p>Your team reviews the findings and carries out any action in its own tools.</p><span class="flow-detail">Human review before action</span></div></li>
 </ol>
-<div class="flow-footer"><span aria-hidden="true">↳</span><p><strong>Evidence stays with the verdict.</strong> Your analyst can see what supports the finding.</p></div>
+<div class="flow-footer"><p><strong>Evidence stays with the verdict.</strong> Your analyst can see what supports the finding.</p></div>
 </div>"""
 
 NAV = [("How it works", "/pages/how-it-works.html"), ("Who it is for", "/pages/solutions.html"), ("Security", "/pages/security.html"),
        ("Our test results", "/pages/our-test-results.html"), ("Working with us", "/pages/working-with-us.html"), ("About", "/pages/about.html")]
 
 def header(path):
+    logo = 'hydra-logo-on-teal.svg' if path == '/' else 'hydra-logo.svg'
     cur = ' aria-current="page"'
     links = "".join('<a href="%s"%s>%s</a>' % (h, cur if h == path else "", html.escape(t)) for t, h in NAV)
     return f'''<a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="34"></a>
+<a class="brand" href="/"><img src="/assets/brand/{logo}" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main">{links}</nav>
 <div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
 <details class="mobile-menu">
@@ -211,25 +213,41 @@ FORM_JS = '''<script>
 })();
 </script>'''
 
+def slug(t): return re.sub(r"[^a-z0-9]+", "-", re.sub(r"^\d+\. ", "", t.lower())).strip("-")[:48]
+
+STATES = {"In place today": "st-done", "In progress": "st-doing", "Planned, not yet started": "st-todo"}
+
+def body_class(p):
+    name = "home" if p["path"] == "/" else re.sub(r"[^a-z]+", "-", p["path"].replace("/pages/", "").replace(".html", "")).strip("-")
+    return f"p-{name}" + (" has-form" if any(b[0] in ("form", "pilotform") for b in p["blocks"]) else "")
+
 def render_blocks(p):
-    blocks = p["blocks"]
-    hero, rest = [], []
-    seen_h2 = False
-    for b in blocks:
-        if b[0] == "h2": seen_h2 = True
-        (rest if seen_h2 else hero).append(b)
-    o = ['<section class="hero"><div class="wrap narrow">']
-    for b in hero: o.append(render_block(b, p))
-    o.append("</div></section>")
-    sec, open_ = [], False
-    for b in rest:
-        if b[0] == "h2":
-            if open_: o.append("</div></section>")
-            # An optional third value is the section's id, so other pages can link to it.
-            sid = f' id="{b[2]}"' if len(b) > 2 else ""
-            o.append(f'<section class="sec"{sid}><div class="wrap narrow">'); open_ = True
-        o.append(render_block(b, p))
-    if open_: o.append("</div></section>")
+    if p["path"] == "/": return home_body(p["blocks"], lambda b: render_block(b, p))
+    hero, groups = [], []
+    for b in p["blocks"]:
+        if b[0] == "h2": groups.append([b])
+        elif groups: groups[-1].append(b)
+        else: hero.append(b)
+    o = [f'<section class="hero">{SHARD}<div class="wrap hero-in">'] + [render_block(b, p) for b in hero] + ["</div></section>"]
+    if not groups: return "\n".join(o)
+    # An optional third value on an h2 is the section's id, so other pages can link to it.
+    ids = [g[0][2] if len(g[0]) > 2 else slug(g[0][1]) for g in groups]
+    toc = len(groups) >= 4
+    o.append(f'<div class="wrap {"with-toc" if toc else "no-toc"}">')
+    if toc:
+        o.append('<nav class="toc" aria-label="On this page"><p>On this page</p><ul>' + "".join(
+            f'<li><a href="#{i}">{inline(g[0][1])}</a></li>' for i, g in zip(ids, groups)) + "</ul></nav>")
+    o.append('<div class="secs">')
+    for i, g in zip(ids, groups):
+        cls = "sec " + STATES.get(g[0][1], "")
+        step = re.match(r"(\d)\. (.+)", g[0][1]) if p["path"].endswith("working-with-us.html") else None
+        o.append(f'<section class="{(cls + " step" if step else cls).strip()}" id="{i}">')
+        if step: o.append(f'<h2><span class="step-n">{step[1]}</span><span class="visually-hidden">. </span>{inline(step[2])}</h2>')
+        body = [render_block(b, p) for b in (g[1:] if step else g)]
+        if g[0][1] == "Qwen on the same alerts, three evidence settings": body.insert(2, dots(SETTINGS[0], tabs=True))
+        o += body
+        o.append("</section>")
+    o.append("</div></div>")
     return "\n".join(o)
 
 def render_block(b, p):
@@ -243,7 +261,7 @@ def render_block(b, p):
     if k == "p": return f"<p>{inline(b[1])}</p>"
     if k == "small": return f'<p class="note">{inline(b[1])}</p>'
     if k == "cta": return f'<p><a class="btn btn-lg" href="{b[2]}">{inline(b[1])}</a></p>'
-    if k == "link": return f'<p><a class="more" href="{b[2]}">{inline(b[1])} &rarr;</a></p>'
+    if k == "link": return f'<p><a class="more" href="{b[2]}">{inline(b[1])}{ARROW}</a></p>'
     if k == "ul": return "<ul>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ul>"
     if k == "ol": return "<ol>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + "</ol>"
     if k == "table":
@@ -374,12 +392,12 @@ def page_html(p):
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/brand/og-image-light.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261127-pilot">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261225-redesign">
 <script src="/js/navigation.js" defer></script>
+<script src="/js/site.js?v=20261225" defer></script>
 </head>
-<body>
+<body class="{body_class(p)}">
 {legal}{header(path)}
 <main id="main">
 {body}

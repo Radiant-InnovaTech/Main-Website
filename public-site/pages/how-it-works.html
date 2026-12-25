@@ -9,15 +9,15 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="How Hydra investigates an alert | Hydra"><meta property="og:description" content="What Hydra does with each security alert, what it checks, how the verdict is made, where your data goes, and where its limits are."><meta property="og:url" content="https://radiantinnovatech.com/pages/how-it-works.html"><meta property="og:image" content="https://radiantinnovatech.com/assets/brand/og-image-light.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261127-pilot">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261225-redesign">
 <script src="/js/navigation.js" defer></script>
+<script src="/js/site.js?v=20261225" defer></script>
 </head>
-<body>
+<body class="p-how-it-works">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="34"></a>
+<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main"><a href="/pages/how-it-works.html" aria-current="page">How it works</a><a href="/pages/solutions.html">Who it is for</a><a href="/pages/security.html">Security</a><a href="/pages/our-test-results.html">Our test results</a><a href="/pages/working-with-us.html">Working with us</a><a href="/pages/about.html">About</a></nav>
 <div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
 <details class="mobile-menu">
@@ -27,73 +27,77 @@
 </details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap narrow">
+<section class="hero"><svg class="shard" viewBox="30 30 592 670" aria-hidden="true"><g><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g><g transform="translate(652 0) scale(-1 1)"><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g></svg><div class="wrap hero-in">
 <h1>How Hydra investigates an alert</h1>
 <p class="lead">This page explains what Hydra does with each alert, what it checks, how the verdict is made, and where its limits are. We wrote it for a security manager who wants to know exactly what they would be switching on.</p>
 <figure><div class="investigation-flow" aria-label="From alert to analyst decision">
-<div class="flow-heading"><span class="flow-eyebrow">FROM ALERT TO DECISION</span><span class="flow-status">Advice-only today</span></div>
+<div class="flow-heading"><span class="flow-eyebrow">From alert to decision</span><span class="flow-status">Advice-only today</span></div>
 <ol class="flow-steps">
-<li><span class="flow-number" aria-hidden="true">01</span><div><h3>The alert arrives</h3><p>Your monitoring tools send an alert. Hydra keeps the original event.</p><span class="flow-detail">Original event preserved</span></div></li>
-<li><span class="flow-number" aria-hidden="true">02</span><div><h3>Hydra gathers evidence</h3><p>It checks the event and brings together relevant context.</p><span class="flow-detail">Event + related context</span></div></li>
-<li class="flow-check"><span class="flow-number" aria-hidden="true">03</span><div><h3>The verdict is checked</h3><p>The model proposes a verdict. Code checks the evidence and enforces the guards.</p><span class="flow-detail">Uncertain cases go to a person</span></div></li>
-<li><span class="flow-number" aria-hidden="true">04</span><div><h3>Your analyst decides</h3><p>Your team reviews the findings and carries out any action in its own tools.</p><span class="flow-detail">Human review before action</span></div></li>
+<li><span class="flow-number" aria-hidden="true">1</span><div><h3>The alert arrives</h3><p>Your monitoring tools send an alert. Hydra keeps the original event.</p><span class="flow-detail">Original event preserved</span></div></li>
+<li><span class="flow-number" aria-hidden="true">2</span><div><h3>Hydra gathers evidence</h3><p>It checks the event and brings together relevant context.</p><span class="flow-detail">Event + related context</span></div></li>
+<li class="flow-check"><span class="flow-number" aria-hidden="true">3</span><div><h3>The verdict is checked</h3><p>The model proposes a verdict. Code checks the evidence and enforces the guards.</p><span class="flow-detail">Uncertain cases go to a person</span></div></li>
+<li><span class="flow-number" aria-hidden="true">4</span><div><h3>Your analyst decides</h3><p>Your team reviews the findings and carries out any action in its own tools.</p><span class="flow-detail">Human review before action</span></div></li>
 </ol>
-<div class="flow-footer"><span aria-hidden="true">↳</span><p><strong>Evidence stays with the verdict.</strong> Your analyst can see what supports the finding.</p></div>
+<div class="flow-footer"><p><strong>Evidence stays with the verdict.</strong> Your analyst can see what supports the finding.</p></div>
 </div><figcaption>The path of an alert through Hydra.</figcaption></figure>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<div class="wrap with-toc">
+<nav class="toc" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-path-of-an-alert">1. The path of an alert</a></li><li><a href="#what-the-built-in-checks-look-for">2. What the built-in checks look for</a></li><li><a href="#how-the-verdict-is-made">3. How the verdict is made</a></li><li><a href="#the-evidence-score">4. The evidence score</a></li><li><a href="#actions-and-approvals">5. Actions and approvals</a></li><li><a href="#what-else-an-analyst-can-do">6. What else an analyst can do</a></li><li><a href="#where-your-data-goes">7. Where your data goes</a></li><li><a href="#deployment-types">8. How you can run it: three deployment types</a></li><li><a href="#what-hydra-does-not-do-yet">9. What Hydra does not do yet</a></li><li><a href="#what-we-are-working-on-next">10. What we are working on next</a></li></ul></nav>
+<div class="secs">
+<section class="sec" id="the-path-of-an-alert">
 <h2>1. The path of an alert</h2>
 <ol><li><strong>The alert arrives.</strong> Your monitoring tools send it to Hydra, or Hydra collects it from them. Hydra stores it under your organisation's own workspace and keeps the full original event, not only a summary.</li><li><strong>Hydra checks the event.</strong> It looks at what the event itself shows, using the built-in patterns described in section 2. This step needs no AI and no network.</li><li><strong>Hydra gathers context.</strong> It links the alert to the machine, user and addresses involved, finds other alerts that share them, and reads what your analysts decided about similar alerts before. If a reputation provider is set up for your workspace, Hydra looks up the public addresses, domain names and file hashes on the alert before the AI reads it, and uses what comes back (section 7 says what is sent).</li><li><strong>An AI model writes the verdict.</strong> The model reads everything Hydra gathered and returns one of three verdicts: attack, harmless, or needs a person. It must cite the numbered steps its verdict relies on.</li><li><strong>Hydra's rules check the model.</strong> The rules can overrule the model. Section 3 explains how.</li><li><strong>Hydra saves the result.</strong> The verdict, the evidence score, every step and an audit entry are stored. If the verdict is a likely attack, Hydra can notify the contact you chose and prepare recommended actions for a person to approve.</li></ol>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="what-the-built-in-checks-look-for">
 <h2>2. What the built-in checks look for</h2>
 <p>Hydra has built-in checks. Some recognise attack patterns and some recognise routine activity, so the same kind of event can be cleared as well as flagged. Each check names the technique or the normal activity it recognises, so every point it adds can be explained. Here are eight families, each with a harmless look-alike.</p>
 <div class="tablewrap"><table><thead><tr><th>What the event looks like</th><th>Why it matters</th><th>A look-alike Hydra treats differently</th></tr></thead><tbody><tr><td>A program in a user's Downloads folder opens the process that holds passwords</td><td>A common way to steal credentials</td><td>Security software in a system folder reading the same memory is only a weak signal, because abused system tools can do it too</td></tr><tr><td>Word or Excel starts PowerShell or another script program</td><td>A typical sign of a malicious document</td><td>Installed software started by another system program, with nothing odd in its arguments, is treated as routine</td></tr><tr><td>PowerShell with an encoded command and a hidden window</td><td>Used to hide what a script does</td><td>An ordinary command with readable arguments does not trigger it</td></tr><tr><td>Shadow copies or backups deleted with built-in tools</td><td>Often the step before ransomware</td><td>None needed: this is rarely done for ordinary reasons, so it carries a high weight</td></tr><tr><td>Failed logons across ten or more accounts from an outside address</td><td>Password spraying</td><td>Three failures on one account from an internal address look like a mistyped password</td></tr><tr><td>Five or more Kerberos tickets requested with weak encryption</td><td>Kerberoasting, an attack on service accounts</td><td>One or two tickets with strong encryption are ordinary service access</td></tr><tr><td>Someone added to Domain Admins, especially from a machine that is not a domain controller</td><td>Privilege escalation</td><td>Someone added to the ordinary Users group is routine onboarding</td></tr><tr><td>A program starts listening on an unusual port</td><td>Can be a hidden backdoor</td><td>A vendor agent using a high temporary port is normal</td></tr></tbody></table></div>
 <p><strong>Where these checks apply.</strong> Today the built-in checks cover Windows events (Sysmon and the Windows security log), sign-in and account events from Okta, Microsoft Entra ID and Google Workspace, findings from AWS GuardDuty and Google Cloud Security Command Center, and single network connections reported by Suricata, Zeek or a firewall. Those connection checks look at one connection first, for example an address on the internet reaching a computer's remote desktop, and they can also look back over this workspace's own earlier alerts to see a pattern: one computer calling the same address at a steady rhythm, or reaching many computers on one port in ten minutes. They count only connections that raised an alert here, not a full flow log, and they say so in the answer. For Linux hosts Hydra relies on the AI model and the evidence it gathers, because we have not yet written built-in checks for them.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="how-the-verdict-is-made">
 <h2>3. How the verdict is made</h2>
 <p>There are three verdicts: <strong>attack</strong> (a true positive), <strong>harmless</strong> (a false positive), and <strong>needs a person</strong> (needs context). The AI model proposes one. Hydra's rules then check it.</p>
 <ul><li>If the event shows a strong attack pattern, the model cannot dismiss it. A model that says "harmless" is overruled and the alert goes to a person.</li><li>If the event matches routine activity and shows no attack pattern, the model's "harmless" is accepted only with evidence cited.</li><li>A verdict with no cited evidence becomes "needs a person". So does any verdict whose citations do not point to real steps.</li><li>If the evidence is thin, a model that says "attack" is not accepted on its own. The verdict becomes "needs a person".</li><li>The AI never sets the evidence score. Hydra calculates it.</li></ul>
 <p>If the AI model is unavailable, Hydra does not make up a verdict. The alert waits, and an analyst can press Run investigation.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="the-evidence-score">
 <h2>4. The evidence score</h2>
 <p>Every verdict has an evidence score from 0 to 100. It measures how much evidence points to an attack. It is not a probability, and a score of 95 does not mean "right 95 times out of 100".</p>
 <p>The score starts low and adds up evidence. It rises when the event itself shows attack patterns, when other alerts on the same machine or user agree, and when a reputation lookup flags an address or file. It falls when the event matches routine activity, or when your analysts have often called this alert harmless. Each factor is listed beside the score, so you can see why it is what it is.</p>
 <p>On its own, what the event shows can lift the score to at most 80. Going higher needs something outside the event to agree. That is deliberate: the score that could ever allow an action without a person is set high on purpose.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="actions-and-approvals">
 <h2>5. Actions and approvals</h2>
 <p>Hydra can recommend isolating a computer, disabling an account, resetting a user's sessions, blocking an address, or revoking a cloud access key. It does this through Microsoft Defender, CrowdStrike, Microsoft Entra ID, Okta, Google Workspace, Palo Alto Networks and AWS, depending on where the alert came from.</p>
 <ul><li><strong>A person approves each one.</strong> Only people with the manager, admin or owner role can approve. Analysts and viewers cannot.</li><li><strong>Advice-only today.</strong> Hydra does not run any of these actions yet. It records the approval, and your team carries it out in your own tools.</li><li><strong>A kill switch</strong> stops every action at once.</li><li><strong>Most actions can be undone,</strong> and the undo is recorded too.</li><li><strong>Every decision is logged</strong> in an audit trail in which a changed or deleted entry can be detected.</li><li><strong>An optional setting</strong> can let one kind of action run without a person, but only above a very high evidence score. It is off by default and we do not turn it on in evaluations.</li></ul>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="what-else-an-analyst-can-do">
 <h2>6. What else an analyst can do</h2>
 <ul><li><strong>Ask questions about an alert</strong> in a chat. The assistant is told to rely on the alert's evidence and never to claim that an action was taken.</li><li><strong>Produce an incident report</strong> from an alert, review it, and export it as a PDF.</li><li><strong>Mark a verdict agree or disagree.</strong> Those marks feed how often Hydra's calls match your analysts' calls, and the false-positive rate it uses next time.</li></ul>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="where-your-data-goes">
 <h2>7. Where your data goes</h2>
 <p>Hydra is hosted by us on Google Cloud in Iowa, in the United States. When model processing is enabled, we run an open model ourselves in that environment. We do not use Vertex AI or send alerts to another hosted model provider, and we do not train models on your data. Hydra reads alert details, not file contents, email contents, passwords or payment card data. The full list of providers is on our <a href="/pages/security.html">Security page</a>.</p>
 <p>Two kinds of lookup leave our environment. If you set up a reputation provider, Hydra sends it public IP addresses, domain names and file hashes from an alert, and never a private address (the exception is Tenable, which is sent the name or address of a host so it can return that host's known vulnerabilities). Hydra also checks when a domain name on an alert was registered, by asking the public registration service at rdap.org; that is on unless you switch it off in Settings. Each of these is described, with what it sends, in the Compliance Pack report of your workspace.</p>
-</div></section>
-<section class="sec" id="deployment-types"><div class="wrap narrow">
+</section>
+<section class="sec" id="deployment-types">
 <h2>8. How you can run it: three deployment types</h2>
 <p>Every institution's rules about where its security data may live are different. We are building Hydra so a bank can pick the answer that fits its own. We describe all three, and which one is running today, plainly.</p>
 <ul><li><strong>Type 1: hosted by us, alerts pushed out.</strong> This is how Hydra runs today. Your tools (Wazuh, Splunk, Microsoft Sentinel and others) send Hydra a copy of each alert over an encrypted connection to the hosted platform described in section 7. Nothing in Hydra reaches into your network. It is the fastest way to start, and your own rules decide what is allowed to leave the building.</li><li><strong>Type 2: inside your environment.</strong> The same Hydra would run inside your data centre or your own cloud account. Alerts, evidence and the AI model would all stay within your boundary, with nothing phoning home. It is meant for the strictest rules: no data crosses your edge. You would provide the servers; we would help set it up and support it.</li><li><strong>Type 3: split.</strong> A light control plane would stay with us (updates, licensing), while your alerts and evidence stay in your environment. It would suit teams that want our operational support without moving their data. It has the most moving parts of the three.</li></ul>
 <p>Type 1 runs today. Types 2 and 3 are what we intend to support, and we are working towards them now. We have pilots in the pipeline, not live deployments, and we will not say otherwise.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="what-hydra-does-not-do-yet">
 <h2>9. What Hydra does not do yet</h2>
 <ul><li>The built-in checks do not cover Linux hosts yet. The network checks can see a pattern across this workspace's own earlier alerts, such as a computer calling the same address at a steady rhythm, but only connections that raised an alert here, not your full flow log. A pattern never decides a verdict on its own: it needs something else agreeing, such as a poor reputation.</li><li>Hydra can run read-only searches of a tool you have connected, during an investigation and in a threat hunt, but only if you switch them on. They are off by default, each one has its own limits and hourly budget, every search is recorded with a SHA-256 of what came back, and the kill switch stops all of them. Today this covers Wazuh. The AI model picks from fixed searches and never writes a query. We have built and tested this, and no customer's systems have been searched with it, because we have no customers.</li><li>The lookups described in section 7 are on only for the providers you set up. We have not used them on any customer's alerts.</li><li>Our latest lab test used Qwen3.8-27B with engine v2 on 277 recorded cases. Production now runs engine v2, but not that model, so the program-evidence result is an upper bound, not a production estimate. <a href="/pages/our-test-results.html">Read it in full</a>.</li><li>We have no customers yet.</li><li>Today we host Hydra (section 8, type 1). Deployment inside your own environment, and the split option (types 2 and 3), are what we are building towards and piloting, not running for a customer yet.</li><li>Today we do not run your security monitoring. Your analysts do. Running it for you as a licensed service is the plan, and it waits for our licence.</li></ul>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="what-we-are-working-on-next">
 <h2>10. What we are working on next</h2>
 <p>These are plans, not features, and we are not giving dates.</p>
 <ul><li>Read-only searches of Microsoft Defender and CrowdStrike Falcon, in the same way as Wazuh today.</li><li>Built-in checks for Linux hosts, and network checks that go further across alerts. They already see a steady rhythm or a sweep inside this workspace's own alerts; next is what is normal for a destination over time, which needs the per-host and per-address history we are building.</li><li>Threat hunts that run on a schedule you choose. Today the only automatic hunt is the hourly check of a threat feed you provide.</li><li>An operated service: once we hold our licence, we plan to run Hydra for you, with our analysts handling the alerts that need a person.</li></ul>
 <p><a class="btn btn-lg" href="/pages/contact.html">Talk to us about an evaluation</a></p>
 <p class="note">Last reviewed: 21 October 2026 by Samuel Maclar.</p>
-</div></section>
+</section>
+</div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">

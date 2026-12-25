@@ -9,15 +9,15 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="Talk to us | Hydra"><meta property="og:description" content="Tell us how your security team works today. One of the founders replies within two working days."><meta property="og:url" content="https://radiantinnovatech.com/pages/contact.html"><meta property="og:image" content="https://radiantinnovatech.com/assets/brand/og-image-light.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261127-pilot">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261225-redesign">
 <script src="/js/navigation.js" defer></script>
+<script src="/js/site.js?v=20261225" defer></script>
 </head>
-<body>
+<body class="p-contact has-form">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="34"></a>
+<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main"><a href="/pages/how-it-works.html">How it works</a><a href="/pages/solutions.html">Who it is for</a><a href="/pages/security.html">Security</a><a href="/pages/our-test-results.html">Our test results</a><a href="/pages/working-with-us.html">Working with us</a><a href="/pages/about.html">About</a></nav>
 <div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
 <details class="mobile-menu">
@@ -27,7 +27,7 @@
 </details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap narrow">
+<section class="hero"><svg class="shard" viewBox="30 30 592 670" aria-hidden="true"><g><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g><g transform="translate(652 0) scale(-1 1)"><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g></svg><div class="wrap hero-in">
 <h1>Talk to us</h1>
 <p class="lead">Tell us a little about how your team works today. One of the founders reads every message and replies within two working days. If it helps, we will show you Hydra investigating a test alert, using data from our lab.</p>
 <form id="contact-form" method="post" action="/api/contact/submit" data-endpoint="/api/contact/submit">
@@ -43,16 +43,19 @@
 <p class="form-success" role="status" tabindex="-1" hidden>Thank you. We have your note and will reply within two working days. If it is urgent, call 050 455 5100.</p>
 <p class="form-error" role="status" tabindex="-1" hidden>That did not send. Please try again, or write to samuelmaclar@radiantinnovatech.com.</p>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<div class="wrap no-toc">
+<div class="secs">
+<section class="sec" id="what-happens-next">
 <h2>What happens next</h2>
 <ol><li>A founder reads your message.</li><li>We reply within two working days.</li><li>If it fits, we suggest a call of about 30 minutes. You can ask us anything, including the uncomfortable questions.</li></ol>
 <p>Free, advice-only shadow evaluations can start before we are licensed: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. Running Hydra as a paid service waits for our licence.</p>
-</div></section>
-<section class="sec"><div class="wrap narrow">
+</section>
+<section class="sec" id="other-ways-to-reach-us">
 <h2>Other ways to reach us</h2>
 <ul><li>Security teams: Samuel Maclar, 050 455 5100, samuelmaclar@radiantinnovatech.com.</li><li>Investors and partners: Samuel Maclar, samuelmaclar@radiantinnovatech.com.</li><li>To report a security problem: security@radiantinnovatech.com. See our <a href="/pages/security.html">Security page</a>.</li></ul>
 <p class="note">Last reviewed: 21 October 2026 by Samuel Maclar.</p>
-</div></section>
+</section>
+</div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">

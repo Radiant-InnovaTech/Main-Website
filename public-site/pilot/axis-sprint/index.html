@@ -10,15 +10,15 @@
 <meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="Hydra pilot for the Axis Sprint cohort | Hydra"><meta property="og:description" content="Startups in the Axis Sprint cohort can apply here to try Hydra, our AI security analyst, in a pilot."><meta property="og:url" content="https://radiantinnovatech.com/pilot/axis-sprint/"><meta property="og:image" content="https://radiantinnovatech.com/assets/brand/og-image-light.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261127-pilot">
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=20261225-redesign">
 <script src="/js/navigation.js" defer></script>
+<script src="/js/site.js?v=20261225" defer></script>
 </head>
-<body>
+<body class="p-pilot-axis-sprint has-form">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="34"></a>
+<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main"><a href="/pages/how-it-works.html">How it works</a><a href="/pages/solutions.html">Who it is for</a><a href="/pages/security.html">Security</a><a href="/pages/our-test-results.html">Our test results</a><a href="/pages/working-with-us.html">Working with us</a><a href="/pages/about.html">About</a></nav>
 <div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
 <details class="mobile-menu">
@@ -28,11 +28,13 @@
 </details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap narrow">
+<section class="hero"><svg class="shard" viewBox="30 30 592 670" aria-hidden="true"><g><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g><g transform="translate(652 0) scale(-1 1)"><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g></svg><div class="wrap hero-in">
 <h1>Apply for the Hydra pilot</h1>
 <p class="lead">This form is for startups in the Axis Sprint cohort who want to try Hydra, our AI security analyst. It takes about ten minutes. A founder reads every application and will contact you about next steps.</p>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<div class="wrap no-toc">
+<div class="secs">
+<section class="sec" id="your-application">
 <h2>Your application</h2>
 <p>Questions marked optional can be left blank. Rough answers are fine; we will go through the details with you.</p>
 <form id="pilot-form" method="post" action="/api/pilot/submit" data-endpoint="/api/pilot/submit">
@@ -79,7 +81,8 @@
 <p><button class="btn btn-lg" type="submit">Send application</button></p></form>
 <p class="form-success" role="status" tabindex="-1" hidden>Thank you. We have your application. A founder will contact you at the email you gave.</p>
 <p class="form-error" role="status" tabindex="-1" hidden>That did not send. Please try again, or write to samuelmaclar@radiantinnovatech.com.</p>
-</div></section>
+</section>
+</div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
