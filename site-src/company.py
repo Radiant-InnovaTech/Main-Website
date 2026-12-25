@@ -2,7 +2,7 @@
 The pages already say we are incorporated (Samuel, 25 December 2026: papers filed, and this version goes
 live only once incorporation is done). Until all three are filled, every page that says so carries a hidden marker,
 scripts/check-site.js reports it, and deploy-gcp.sh refuses to run."""
-NAME = "Hydra AI SOC"  # as filed (Samuel, 25 December 2026); check it, and any ending such as LTD, against the certificate
+NAME = "Hydra AI SOC Limited Company"  # as on the filed forms (Samuel, 25 December 2026); check against the certificate
 NUMBER = ""   # the company registration number
 ADDRESS = ""  # the registered office address
 
