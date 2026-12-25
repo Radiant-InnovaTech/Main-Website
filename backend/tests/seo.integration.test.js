@@ -80,3 +80,10 @@ test('the site may load its own fonts on any address it is served from, and othe
   assert.equal((await get(font, { host: 'preview.example', origin: 'https://evil.example' })).status, 500);
   assert.equal((await get(font, { host: 'preview.example', origin: 'null' })).status, 500);
 });
+
+test('a changed download is never served from an old copy', async () => {
+  const pdf = '/assets/documents/hydra-security-overview.pdf';
+  assert.equal((await get(pdf)).headers['cache-control'], 'no-cache');
+  assert.match((await get('/pages/security.html')).body, /hydra-security-overview\.pdf\?v=[0-9a-f]{10}"/);
+  assert.equal((await get('/pages/security.html?v=1')).headers['cache-control'], 'no-cache');
+});

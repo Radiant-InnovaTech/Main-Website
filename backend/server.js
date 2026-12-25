@@ -1207,12 +1207,12 @@ app.get('/.well-known/security.txt', (_req, res) => {
 // The pilot form is reached only by link: tell search engines not to list it (the page says so too).
 app.use('/pilot', (_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 
-// Pages are always re-checked. Files whose address carries a version (?v=) and fonts never change; other files keep for a day.
+// Pages and downloads are always re-checked. Files whose address carries a version (?v=) and fonts never change; other files keep for a day.
 app.use(express.static(path.join(__dirname, '..', 'public-site'), {
   setHeaders: (res, file) => {
     if (file.endsWith('404.html')) res.set('X-Robots-Tag', 'noindex');
-    if (/\.(html|txt|xml)$/.test(file)) res.set('Cache-Control', 'no-cache');
-    else if (file.endsWith('.woff2') || res.req.query.v) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    if (file.endsWith('.woff2') || (res.req.query.v && !file.endsWith('.html'))) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (/\.(html|txt|xml|pdf|json)$/.test(file)) res.set('Cache-Control', 'no-cache');
     else res.set('Cache-Control', 'public, max-age=86400');
   },
 }));

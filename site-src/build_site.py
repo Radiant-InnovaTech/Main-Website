@@ -397,6 +397,8 @@ def page_html(p):
         blocks = [("lead", PAUSED_LEAD) if x[0] == "lead" else x for x in blocks]
     q = dict(p, blocks=blocks)
     body = render_blocks(q)
+    # A download gets a new address when it changes, so nobody is handed an old copy their browser kept.
+    body = re.sub(r'href="/(assets/(?:documents|results)/[^"?]+)"', lambda m: f'href="/{m[1]}?v={version(m[1])}"', body)
     legal = "<!-- LEGAL-REVIEW-PENDING: remove this line when Priscilla and the lawyer have approved this page -->\n" if p.get("legal_review") else ""
     if not company.DONE and "incorporated in Ghana" in body: legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
     return f'''<!DOCTYPE html>
