@@ -14,6 +14,7 @@ site-src/company.py       registered name, number and address: fill in before go
 site-src/legal_pages.py   privacy notice and terms of use (drafts for a Ghanaian lawyer: keep the legal-review marker)
 site-src/home.py          the layout of the home page
 site-src/seo.py           what search engines and link previews are told
+site-src/security_overview.py  the Security Overview PDF (how to print it is at the top of the file)
 site-src/build_site.py    the builder, the resources and solutions pages, and the switches (forms, analytics)
 public-site/              the generated site, plus css/, js/, assets/, llms.txt, robots.txt, sitemap.xml
 scripts/check-site.js     the site check

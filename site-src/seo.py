@@ -9,7 +9,7 @@ OG_IMAGE = "/assets/brand/hydra-share.png"  # drawn from site-src/share-image.ht
 OG_ALT = "Hydra investigates every alert and shows its working."
 # The day the pages last changed in a way a reader would notice. Change it when they do; search engines ignore dates that move for no reason.
 PAGES_UPDATED = "2026-12-25"
-PDF_UPDATED = "2026-10-22"
+PDF_UPDATED = "2026-12-25"
 ORG, WEB, APP = SITE + "/#organization", SITE + "/#website", SITE + "/#hydra"
 
 def plain(t):
