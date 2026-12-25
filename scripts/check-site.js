@@ -9,7 +9,7 @@ const ROOT = path.join(__dirname, '..', 'public-site');
 const BANNED = [
   'In-VPC', 'in-VPC', 'WORM', 'HIPAA', 'HSM-', 'constellation', 'Constellation', 'reasoning core', 'operational intelligence',
   'persistent operational memory', 'Blueprint Demo', '<1 min', '< 1 min', 'under 60 seconds', '97.3%', '1.2M events', 'SOC 2 Type II',
-  'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant', 'InnovaTech', 'Innovatech', 'Nexus', // the old names; the domain is lower case, so it passes
+  'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant', 'InnovaTech', 'Innovatech', 'Nexus', 'Telecel', // Telecel is not to be named; the rest are the old names; the domain is lower case, so it passes
 ];
 const SITE = 'https://radiantinnovatech.com';
 const failures = { company: [], seo: [], placeholders: [], legal: [], claims: [], links: [], structure: [], voice: [] };

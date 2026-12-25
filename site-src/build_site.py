@@ -364,7 +364,7 @@ def pilot_form_html(spec):
 TEAM = "/assets/team/"
 FOUNDERS = [
   ("Samuel N. K. A. Maclar", "Samuel N. K. A. Maclar, co-founder and CEO", "Cybersecurity, University of Mines and Technology. Full-stack, security and AI engineer. Leads product direction and fundraising, and built the investigation engine and the integrations with the team.", TEAM + "samuelmaclar.web.jpg"),
-  ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", "University of Ghana; machine learning certified. Owns the platform architecture, the infrastructure and the AI investigation core.", TEAM + "christandwamena.jpeg"),
+  ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", "Computer Science and Engineering, University of Ghana; machine learning certified. Now moving into cybersecurity. Owns the platform architecture, the infrastructure and the AI investigation core.", TEAM + "christandwamena.jpeg"),
   ("Priscilla Anane", "Priscilla Anane, co-founder and CFO", "Banking and Finance, KNUST, on the investment-banking track, with experience at CAL Asset Management. Owns finance, modelling, runway and fundraising operations.", TEAM + "priscillaanane.jpeg"),
   ("Jojo K. O. Boateng", "Jojo K. O. Boateng, co-founder and security lead", "Cybersecurity, University of Mines and Technology. Owns detection logic, threat modelling and the mapping to MITRE ATT&CK.", TEAM + "jojoboateng.jpeg"),
 ]
@@ -375,7 +375,7 @@ def about_blocks(blocks):
     for b in blocks:
         if b[0] == "figure": continue
         if b[0] == "h3": continue
-        if b[0] == "p" and b[1].startswith(("Cybersecurity, University", "University of Ghana", "Banking and Finance")): continue
+        if b[0] == "p" and b[1].startswith(("Cybersecurity, University", "Computer Science and Engineering, University", "Banking and Finance")): continue
         out.append(b)
         if b[0] == "h2" and b[1] == "The founders": out.append(("founders", FOUNDERS))
     return out

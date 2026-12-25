@@ -56,7 +56,7 @@ HOME = {
   ("small", "On our list, not built yet: SentinelOne, VMware Carbon Black, Cisco Umbrella, Fortinet, Elastic, Sumo Logic, ServiceNow, PagerDuty, Jira, Qualys."),
 
   ("h2", "Four people in Accra"),
-  ("p", "We met on a security internship at Telecel Ghana. Three of us are cybersecurity engineers and one is a finance lead. Samuel puts it this way: \"I had a huge list of alerts to sort through, and it took me five days. I built a prototype of our current investigation engine in my homelab.\""),
+  ("p", "We met on a security internship at one of Ghana's leading telecommunications companies. Samuel and Jojo are cybersecurity engineers. Christian studied computer science and engineering, works on AI, and is moving into cybersecurity. Priscilla leads finance. Samuel puts it this way: \"I had a huge list of alerts to sort through, and it took me five days. I built a prototype of our current investigation engine in my homelab.\""),
   ("link", "Meet the team", "/pages/about.html"),
 
   ("h2", "Start with a shadow evaluation"),
@@ -485,7 +485,7 @@ ABOUT = {
   ("lead", "We build Hydra in Accra. Here is who we are, what we believe, and what we have not done yet."),
 
   ("h2", "Why we are building this"),
-  ("p", "We met on a security internship at Telecel Ghana. We saw how much of an analyst's day goes on alerts that turn out to be nothing, and how hard it is to show afterwards why a call was made. We built Hydra to do the first pass and to show its working."),
+  ("p", "We met on a security internship at one of Ghana's leading telecommunications companies. We saw how much of an analyst's day goes on alerts that turn out to be nothing, and how hard it is to show afterwards why a call was made. We built Hydra to do the first pass and to show its working."),
   ("p", "Samuel: \"I had a huge list of alerts to sort through, and it took me five days. I built a prototype of our current investigation engine in my homelab.\""),
 
   ("h2", "What we believe"),
@@ -501,7 +501,7 @@ ABOUT = {
   ("h3", "Samuel N. K. A. Maclar, co-founder and CEO"),
   ("p", "Cybersecurity, University of Mines and Technology. Full-stack, security and AI engineer. Leads product direction and fundraising, and built the investigation engine and the integrations with the team."),
   ("h3", "Christian Dwamena Agyapong, co-founder and CTO"),
-  ("p", "University of Ghana; machine learning certified. Owns the platform architecture, the infrastructure and the AI investigation core."),
+  ("p", "Computer Science and Engineering, University of Ghana; machine learning certified. Now moving into cybersecurity. Owns the platform architecture, the infrastructure and the AI investigation core."),
   ("h3", "Priscilla Anane, co-founder and CFO"),
   ("p", "Banking and Finance, KNUST, on the investment-banking track, with experience at CAL Asset Management. Owns finance, modelling, runway and fundraising operations."),
   ("h3", "Jojo K. O. Boateng, co-founder and security lead"),
