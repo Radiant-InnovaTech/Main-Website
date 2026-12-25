@@ -8,7 +8,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from home import home_body, dots, SETTINGS, SHARD, ARROW
 import company
 import seo
-from pages import HOME, WORKING, SECURITY, HOWITWORKS, RESULTS, ABOUT, CONTACT, EARLY
+from pages import CTA, OFFER, REVIEWED, HOME, WORKING, SECURITY, HOWITWORKS, RESULTS, ABOUT, CONTACT, EARLY
 
 REPO = sys.argv[1] if len(sys.argv) > 1 else os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(REPO, "public-site")
@@ -21,8 +21,9 @@ PILOT_PATH = "/pilot/axis-sprint/"
 with open(os.path.join(REPO, "backend", "pilot-form.json")) as fh:
     PILOT_SPEC = json.load(fh)
 
-# Switches. Both forms are enabled at Samuel's request while data protection registration is pending; the backend
-# also needs FORMS_ENABLED=true. Fill MATOMO_* when our own
+# Switches. The forms collect personal data, so they may go live only once company.DPC_NUMBER is filled: until then the
+# pages with a form carry a marker that stops deploy-gcp.sh. To launch without forms, set FORMS_PAUSED = True,
+# EARLY_ACCESS_ENABLED = False and PILOT_FORM_ENABLED = False. Fill MATOMO_* when our own
 # Matomo server is running; the privacy notice then says so and the content security policy needs
 # MATOMO_URL set on the service too.
 FORMS_PAUSED = False
@@ -37,24 +38,23 @@ SOLUTIONS = {"file": "pages/solutions.html", "path": "/pages/solutions.html",
  "description": "Hydra is for security teams in regulated Ghanaian institutions that collect alerts and do not have enough analysts to read them all.",
  "blocks": [
   ("h1", "Who Hydra is for"),
-  ("lead", "Hydra is built for regulated Ghanaian institutions that collect alerts and do not have enough analysts to read them all. Today we work with their security teams. Once we are licensed, we plan to run it for them."),
+  ("lead", "Hydra is built for regulated Ghanaian institutions that collect alerts and do not have enough analysts to read them all. Today it is a tool for their own security team. Once we are licensed, we plan to run it for them."),
   ("h2", "Banks, payment companies and fintechs"),
-  ("p", "You run a small security team, or you do not have one. You may already collect alerts from tools such as Wazuh or Microsoft Defender. The Bank of Ghana's 2026 cybersecurity directive expects you to detect threats and respond to them. Hydra gives your team a first pass on every alert, and an evidence trail your auditors can follow. Once we hold our licence, we plan to run it for you. Today we host Hydra and your alerts are pushed to us; running it inside your own environment, or split between the two, is what we are building towards. [The three deployment types](/pages/how-it-works.html#deployment-types)."),
+  ("p", "You run a small security team, or you do not have one. You may already collect alerts from tools such as Wazuh or Microsoft Defender. The Bank of Ghana's 2026 cybersecurity directive expects you to detect threats and respond to them. Hydra is built to give your team a first pass on alerts, and an evidence trail your auditors can follow. Where it may run for you depends on the rules on where your data can be held. [The three deployment types](/pages/how-it-works.html#deployment-types)."),
   ("h2", "Licensed cyber firms"),
-  ("p", "If you run monitoring for clients, Hydra can be the first pass your analysts review. Today Hydra is a platform, and your analysts run the monitoring. We do not run a customer's security operations centre yet. We plan to, once we are licensed, so tell us how you would want to work with us."),
+  ("p", "If you run monitoring for clients, Hydra could be the first pass your analysts review. Tell us how you would want to work with us."),
   ("h2", "What Hydra recognises today"),
   ("p", "These examples come straight from the checks Hydra runs. Each has an attack and a harmless look-alike."),
   ("ol", [
-    "**Credentials read from memory.** A program in a user's Downloads folder opens the process that holds passwords. Hydra flags it. When security software in a system folder does the same, Hydra treats it as a weak signal only.",
-    "**A password spray.** Failed logons across ten or more accounts from an outside address look like an attack. Three failures on one account from inside the network look like a mistyped password.",
-    "**Kerberos tickets in bulk.** Five or more tickets requested with weak encryption is a known attack on service accounts. One or two tickets with strong encryption is ordinary service access.",
+    "**Credentials read from memory.** A program in a user's Downloads folder opens the process that holds passwords. Hydra flags it. When security software does the same, Hydra treats it as weaker evidence.",
+    "**A password spray.** Failed logons across many accounts from an outside address look like an attack. A few failures on one account from inside the network look like a mistyped password.",
+    "**Kerberos tickets in bulk.** Many tickets requested at once with weak encryption is a known attack on service accounts. A single ticket with strong encryption is ordinary service access.",
   ]),
   ("link", "See every check, and how the verdict is made", "/pages/how-it-works.html"),
   ("h2", "Not yet"),
   ("p", "We are not built for air-gapped government networks, industrial control systems or telecom-scale traffic, and we would rather say so."),
-  ("cta", "Talk to us", "/pages/contact.html"),
-  ("small", "Last reviewed: 21 October 2026 by Samuel Maclar."),
- ]}
+  CTA,
+ ] + REVIEWED}
 
 RESOURCES = {"file": "pages/resources.html", "path": "/pages/resources.html",
  "title": "Resources: tests, method and security | Hydra",
@@ -71,9 +71,7 @@ RESOURCES = {"file": "pages/resources.html", "path": "/pages/resources.html",
   ("h2", "How we keep Hydra safe"),
   ("p", "Every security control marked in place, in progress or planned. Our Security Overview gives the full detail, and we will send it to you on request."),
   ("link", "Read the Security page", "/pages/security.html"),
-  ("link", "Ask for the Security Overview", "/pages/contact.html"),
-  ("small", "Last reviewed: 21 October 2026 by Samuel Maclar."),
- ]}
+ ] + REVIEWED}
 
 PILOT = {"file": "pilot/axis-sprint/index.html", "path": PILOT_PATH, "noindex": True,
  "title": "Hydra pilot for the Axis Sprint cohort | Hydra",
@@ -81,6 +79,7 @@ PILOT = {"file": "pilot/axis-sprint/index.html", "path": PILOT_PATH, "noindex": 
  "blocks": [
   ("h1", "Apply for the Hydra pilot"),
   ("lead", "This form is for startups in the Axis Sprint cohort who want to try Hydra, our AI security analyst. It takes about ten minutes. A founder reads every application and will contact you about next steps."),
+  ("p", OFFER),
   ("h2", "Your application"),
   ("p", "Questions marked optional can be left blank. Rough answers are fine; we will go through the details with you."),
   ("pilotform",),
@@ -97,7 +96,7 @@ MISSING = {"file": "404.html", "path": "/404.html", "noindex": True, "missing": 
   ("link", "How Hydra investigates an alert", "/pages/how-it-works.html"),
   ("link", "Our test results", "/pages/our-test-results.html"),
   ("link", "Security and where we are", "/pages/security.html"),
-  ("link", "Talk to us", "/pages/contact.html"),
+  ("link", "Book a discovery call", "/pages/contact.html"),
  ]}
 
 from legal_pages import privacy as _privacy, TERMS
@@ -156,11 +155,11 @@ def header(path):
 <header class="site-header"><div class="wrap bar">
 <a class="brand" href="/"><img src="/assets/brand/{logo}" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main">{links}</nav>
-<div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
+<div class="actions header-actions"><a class="btn" href="/pages/contact.html">Book a discovery call</a></div>
 <details class="mobile-menu">
 <summary><span>Menu</span><svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="menu-bars" d="M3 5h14M3 10h14M3 15h14"/><path class="menu-close" d="m4 4 12 12M16 4 4 16"/></svg></summary>
 <div class="mobile-panel"><nav aria-label="Main on mobile">{links}</nav>
-<div class="actions"><a class="btn" href="/pages/contact.html">Talk to us</a><a class="btn btn-quiet" href="/waitlist/">Early access</a></div></div>
+<div class="actions"><a class="btn" href="/pages/contact.html">Book a discovery call</a></div></div>
 </details>
 </div></header>'''
 
@@ -168,10 +167,10 @@ FOOTER = '''<footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><img src="/assets/brand/hydra-logo-on-dark.svg" alt="Hydra" width="120" height="31"><p class="foot-line">An AI analyst for your security team. Built in Accra.</p></div>
 <div><h2>Hydra</h2><ul><li><a href="/pages/how-it-works.html">How it works</a></li><li><a href="/pages/solutions.html">Who it is for</a></li><li><a href="/pages/our-test-results.html">Our test results</a></li><li><a href="/pages/resources.html">Resources</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Talk to us</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Contact</a></li><li><a href="/waitlist/">Evaluation list</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/pages/privacy.html">Privacy notice</a></li><li><a href="/pages/terms.html">Terms of use</a></li><li><a href="/.well-known/security.txt">Report a vulnerability</a></li></ul></div>
 </div>
-<p class="copy">&copy; 2026 ''' + company.NAME + '''</p>
+<p class="copy">&copy; 2026 ''' + company.LEGAL + '''</p>
 </div></footer>'''
 
 FORM_JS = '''<script>
@@ -258,7 +257,7 @@ def render_blocks(p):
         o.append(f'<section class="{(cls + " step" if step else cls).strip()}" id="{i}">')
         if step: o.append(f'<h2><span class="step-n">{step[1]}</span><span class="visually-hidden">. </span>{inline(step[2])}</h2>')
         body = [render_block(b, p) for b in (g[1:] if step else g)]
-        if g[0][1] == "Qwen on the same alerts, three evidence settings": body.insert(2, dots(SETTINGS[0], tabs=True))
+        if g[0][1] == "Qwen on the same alerts, three evidence settings": body.insert(2, dots(SETTINGS[0], tabs=3))
         o += body
         o.append("</section>")
     o.append("</div></div>")
@@ -288,16 +287,16 @@ def render_block(b, p):
             return f'<figure>{DIAGRAM}<figcaption>{inline(b[2])}</figcaption></figure>'
         if b[1].startswith("/assets/"):
             src, alt = b[1].split("|", 1)
-            return f'<figure><img src="{src}" alt="{alt}" width="666" height="659" loading="lazy"><figcaption>{inline(b[2])}</figcaption></figure>'
+            return f'<figure><img src="{src}" alt="{alt}" width="666" height="659" decoding="async"><figcaption>{inline(b[2])}</figcaption></figure>'
         return f'<figure><p class="todo-image">{inline(b[1])}</p><figcaption>{inline(b[2])}</figcaption></figure>'
     if k == "faq": return "".join(f"<h3>{inline(q)}</h3><p>{inline(a)}</p>" for q, a in b[1])
     if k == "founders":
         return '<div class="founders">' + "".join(
-            f'<article class="founder"><img src="{img}" alt="Portrait of {html.escape(name)}" width="220" height="220" loading="lazy"><div><h3>{html.escape(title)}</h3><p>{inline(bio)}</p></div></article>'
+            f'<article class="founder"><img src="{img}" alt="Portrait of {html.escape(name)}" width="220" height="220" decoding="async"><div><h3>{html.escape(title)}</h3><p>{inline(bio)}</p></div></article>'
             for name, title, bio, img in b[1]) + "</div>"
     if k == "form" and paused:
         return ('<div class="notice" role="note"><p><strong>Our contact form is switched off for now.</strong> We are not yet registered with Ghana\'s Data Protection Commission.</p>'
-                '<p>To reach us, write to <a href="mailto:samuelmaclar@radiantinnovatech.com">samuelmaclar@radiantinnovatech.com</a> or call 050 455 5100. One of the founders replies within two working days.</p></div>')
+                '<p>To reach us, write to <a href="mailto:samuelmaclar@radiantinnovatech.com">samuelmaclar@radiantinnovatech.com</a> or call 050 455 5100. A founder usually replies within two working days.</p></div>')
     if k == "state" and paused: return ""
     if k == "form":
         fid, fields, label, hp = b[1], b[2], b[3], b[4]
@@ -311,7 +310,7 @@ def render_block(b, p):
             elif typ == "select":
                 f.append(f'<p><label for="{fid}-{n}">{inline(lab)}</label><select id="{fid}-{n}" name="{n}"{r}><option value="">Select</option>' + "".join(f"<option>{html.escape(x)}</option>" for x in opts) + "</select></p>")
             elif typ == "textarea":
-                f.append(f'<p><label for="{fid}-{n}">{inline(lab)}</label><textarea id="{fid}-{n}" name="{n}" rows="5" maxlength="2000"{r}></textarea></p>')
+                f.append(f'<p><label for="{fid}-{n}">{inline(lab)}</label><span class="hint" id="{fid}-{n}-hint">{KEEP_OUT}</span><textarea id="{fid}-{n}" name="{n}" rows="5" maxlength="2000" aria-describedby="{fid}-{n}-hint"{r}></textarea></p>')
             else:
                 f.append(f'<p><label for="{fid}-{n}">{inline(lab)}</label><input id="{fid}-{n}" name="{n}" type="{typ}" maxlength="200"{r}></p>')
         f.append(f'<p><button class="btn btn-lg" type="submit">{html.escape(label)}</button></p></form>')
@@ -324,6 +323,7 @@ def render_block(b, p):
         return pilot_form_html(PILOT_SPEC)
     raise ValueError(k)
 
+KEEP_OUT = "Please do not include passwords, keys, security logs or confidential customer information."
 PILOT_AUTOCOMPLETE = {"full_name": "name", "email": "email", "startup_name": "organization", "pilot_contact_phone": "tel"}
 
 def pilot_field_html(fd):
@@ -352,6 +352,7 @@ def pilot_field_html(fd):
 def pilot_form_html(spec):
     f = ['<form id="pilot-form" method="post" action="/api/pilot/submit" data-endpoint="/api/pilot/submit">',
          '<p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="_hp" tabindex="-1" autocomplete="off"></label></p>']
+    f.append(f'<p class="hint">{KEEP_OUT}</p>')
     for sec in spec["sections"]:
         f.append(f'<fieldset class="form-section"><legend>{inline(sec["title"])}</legend>')
         if sec.get("intro"): f.append(f'<p class="hint">{inline(sec["intro"])}</p>')
@@ -362,11 +363,12 @@ def pilot_form_html(spec):
     return "\n".join(f)
 
 TEAM = "/assets/team/"
+def _bio(start): return next(b[1] for b in ABOUT["blocks"] if b[0] == "p" and b[1].startswith(start))  # one copy, in pages.py
 FOUNDERS = [
-  ("Samuel N. K. A. Maclar", "Samuel N. K. A. Maclar, co-founder and CEO", "Cybersecurity, University of Mines and Technology. Full-stack, security and AI engineer. Leads product direction and fundraising, and built the investigation engine and the integrations with the team.", TEAM + "samuelmaclar.web.jpg"),
-  ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", "Computer Science and Engineering, University of Ghana; machine learning certified. Now moving into cybersecurity. Owns the platform architecture, the infrastructure and the AI investigation core.", TEAM + "christandwamena.jpeg"),
-  ("Priscilla Anane", "Priscilla Anane, co-founder and CFO", "Banking and Finance, KNUST, on the investment-banking track, with experience at CAL Asset Management. Owns finance, modelling, runway and fundraising operations.", TEAM + "priscillaanane.jpeg"),
-  ("Jojo K. O. Boateng", "Jojo K. O. Boateng, co-founder and security lead", "Cybersecurity, University of Mines and Technology. Owns detection logic, threat modelling and the mapping to MITRE ATT&CK.", TEAM + "jojoboateng.jpeg"),
+  ("Samuel N. K. A. Maclar", "Samuel N. K. A. Maclar, co-founder and CEO", _bio("Cybersecurity, University of Mines and Technology. Created"), TEAM + "samuelmaclar.web.jpg"),
+  ("Christian Dwamena Agyapong", "Christian Dwamena Agyapong, co-founder and CTO", _bio("Computer Science"), TEAM + "christandwamena.jpeg"),
+  ("Priscilla Anane", "Priscilla Anane, co-founder and CFO", _bio("Banking and Finance"), TEAM + "priscillaanane.jpeg"),
+  ("Jojo K. O. Boateng", "Jojo K. O. Boateng, co-founder and security lead", _bio("Cybersecurity, University of Mines and Technology. Responsible"), TEAM + "jojoboateng.jpeg"),
 ]
 
 def about_blocks(blocks):
@@ -400,7 +402,8 @@ def page_html(p):
     # A download gets a new address when it changes, so nobody is handed an old copy their browser kept.
     body = re.sub(r'href="/(assets/(?:documents|results)/[^"?]+)"', lambda m: f'href="/{m[1]}?v={version(m[1])}"', body)
     legal = "<!-- LEGAL-REVIEW-PENDING: remove this line when Priscilla and the lawyer have approved this page -->\n" if p.get("legal_review") else ""
-    if not company.DONE and "incorporated in Ghana" in body: legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
+    if not company.DONE and re.search("incorporated in Ghana|being registered in Ghana|being set up in Ghana", body): legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
+    if not company.DPC_NUMBER and "<form" in body: legal += f"<!-- {company.DPC_MARKER}: this page collects personal data. Fill in DPC_NUMBER in site-src/company.py, or pause the forms -->\n"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

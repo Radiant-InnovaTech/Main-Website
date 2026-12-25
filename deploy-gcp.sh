@@ -10,11 +10,20 @@ SERVICE="radiant-nexus-site"
 # Secret Manager as turnstile-secret-key. Until both exist the forms run without the check.
 TURNSTILE_SITE_KEY="0x4AAAAAAGVeWdPUJ_RHow2B"
 
-# The pages say the company is incorporated. They must not go live before that is true.
+# The pages must not go live before the company is incorporated and its details are filled in.
 if grep -rql "INCORPORATION-DETAILS-PENDING" public-site; then
   echo "Not deploying: fill in site-src/company.py from the certificate of incorporation, then run python3 site-src/build_site.py" >&2
   exit 1
 fi
+
+# Act 843, section 53: no personal data through the forms before we are registered. Fill in DPC_NUMBER, or pause the forms.
+if grep -rql "DATA-PROTECTION-REGISTRATION-PENDING" public-site; then
+  echo "Not deploying: the forms are on and there is no Data Protection Commission number in site-src/company.py" >&2
+  exit 1
+fi
+FORMS=false; grep -q 'id="contact-form"' public-site/pages/contact.html && FORMS=true
+EARLY=false; grep -q 'id="early-access-form"' public-site/waitlist/index.html && EARLY=true
+PILOT=false; grep -q 'id="pilot-form"' public-site/pilot/axis-sprint/index.html && PILOT=true
 
 gcloud config set project "$PROJECT"
 
@@ -32,7 +41,7 @@ gcloud run deploy "$SERVICE" \
   --region "$REGION" \
   --allow-unauthenticated \
   --max-instances 3 \
-  --set-env-vars "^;^NODE_ENV=production;ALLOWED_ORIGINS=https://radiantinnovatech.com,https://www.radiantinnovatech.com;DATA_STORE=firestore;FIRESTORE_DATABASE=radiant-site;ADMIN_EMAILS=samuelmaclar@radiantinnovatech.com,christiandwamena@radiantinnovatech.com;EARLY_ACCESS_ENABLED=true;FORMS_ENABLED=true;PILOT_FORM_ENABLED=true$EXTRA_ENV" \
+  --set-env-vars "^;^NODE_ENV=production;ALLOWED_ORIGINS=https://radiantinnovatech.com,https://www.radiantinnovatech.com;DATA_STORE=firestore;FIRESTORE_DATABASE=radiant-site;ADMIN_EMAILS=samuelmaclar@radiantinnovatech.com,christiandwamena@radiantinnovatech.com;EARLY_ACCESS_ENABLED=$EARLY;FORMS_ENABLED=$FORMS;PILOT_FORM_ENABLED=$PILOT$EXTRA_ENV" \
   --set-secrets "JWT_SECRET=jwt-secret:latest,BREVO_API_KEY=brevo-api-key:latest$EXTRA_SECRETS"
 
 # The custom domain is already mapped. Do not recreate the mapping during a release.

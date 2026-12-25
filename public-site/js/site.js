@@ -46,7 +46,7 @@
       if (what === 'tamper') { changed = !changed; draw(false); return; }
       var ok = what === 'approve';
       log.push(ok ? 'You: approved. Advice-only, so your team carries it out' : 'You: rejected. Nothing is done');
-      state.textContent = ok ? 'Approved by you' : 'Rejected by you'; state.classList.add(ok ? 'ok' : 'no');
+      state.textContent = ok ? 'Simulation: approved by you' : 'Simulation: rejected by you'; state.classList.add(ok ? 'ok' : 'no');
       audit.querySelectorAll('.ask-btns button').forEach(function (b) { b.disabled = true; });
       draw(true);
     });

@@ -6,39 +6,42 @@
 Change VERSION and DATE when the words change, and PDF_UPDATED in seo.py."""
 import html, os, re
 import company
+from pages import OFFER
 
-VERSION, DATE = "1.2", "25 December 2026"
+VERSION, DATE = "1.3", "25 December 2026"
 HERE = os.path.dirname(os.path.abspath(__file__))
 DONE, DOING, PLAN = "In place", "In progress", "Planned"
-CO = company.NAME
+CO = company.LEGAL
+WE = CO if company.DONE else "the team behind Hydra"
 
 SUMMARY = [
  ("Advice-only operation", DONE, "Hydra recommends and a person decides. It does not change a customer's systems."),
  ("Sign-in and access control", DONE, "Managed sign-in with multi-factor authentication available; five roles with least privilege."),
  ("Separation between customers", DOING, "Every record belongs to a workspace and every query is scoped to it; database-level enforcement is being confirmed."),
  ("Encryption", DONE, "HTTPS only; data encrypted at rest by the cloud provider; stored integration credentials encrypted again by Hydra."),
- ("Audit trail", DONE, "Hydra records its actions and its users' decisions in a trail where a changed or deleted entry can be detected."),
+ ("Audit trail", DONE, "Hydra records what it does and its users' decisions in a trail where a changed or deleted entry can be detected."),
  ("AI safeguards", DONE, "Verdicts cite evidence, alert content is treated as untrusted data, no training on customer data."),
- ("Backups", DONE, "Automated daily backups, and a backup before each release."),
+ ("Backups", DONE, "Automatic daily backups while the hosted installation is running, and a backup before each release."),
+ ("Returning and deleting customer data", DOING, "One tested process for the live database, backups and long-term records is still to be built."),
  ("Recovery and availability", DOING, "Single-zone database; high availability, point-in-time recovery and recovery drills are planned."),
  ("Incident response", DOING, "Written procedure and yearly test being put in place."),
- ("Independent testing", PLAN, "Third-party penetration test, during the first evaluations."),
+ ("Independent testing", PLAN, "Third-party penetration test."),
  ("Certifications", PLAN, "ISO 27001 and SOC 2 are being scoped. Neither is started and we hold neither."),
  ("Cyber Security Authority licence", DOING, "We are preparing the application. We do not hold the licence."),
- ("Data protection registration", PLAN, "We are not yet registered with the Data Protection Commission. It is one of our next steps, and it comes before any customer data reaches Hydra."),
+ ("Data protection registration", PLAN, "We are not yet registered with the Data Protection Commission. We will register before any customer data reaches Hydra."),
 ]
 P, UL, T = "p", "ul", "table"
 SECTIONS = [
- ("What this document is", None, [(P, f"This document describes how Hydra is built and how {CO} protects it and the data customers put into it. In it, \"we\" means {CO}. We mark every control with one of three statuses, so you can see exactly where we are: **In place** (running today), **In progress** (being built or confirmed now) and **Planned** (not yet started). Where a control is not yet in place we say so. We update this document when things change, and can answer a standard security questionnaire in detail on request.")]),
+ ("What this document is", None, [(P, f"This document describes how Hydra is built and how {CO} protects it and the data customers put into it. In it, \"we\" means {WE}. We mark every control with one of three statuses, so you can see exactly where we are: **In place** (built, and used in our own test installation), **In progress** (being built or confirmed now) and **Planned** (not yet started). No live customer uses Hydra today, and we switch the hosted installation off when we are not testing. We update this document when things change, and can answer a standard security questionnaire in detail on request.")]),
  ("Summary", None, [("summary",)]),
- ("How Hydra is built", None, [(P, "Hydra has four parts: a web application that analysts use; an application programming interface (API) that holds the business rules and talks to the customer's security tools; an AI investigation service that reads an alert, gathers evidence through the API's read-only tools and proposes a verdict; and a database. They run on Google Cloud in a managed Kubernetes cluster, with the database on Google's managed PostgreSQL service. Customers reach Hydra over HTTPS at our own domain. Today Hydra is hosted by us in the United States (Iowa). Running it inside a customer's own environment, or split between the two, is what we are working towards.")]),
+ ("How Hydra is built", None, [(P, "Hydra has four parts: a web application that analysts use; an application programming interface (API) that holds the business rules and talks to the customer's security tools; an AI investigation service that reads an alert, gathers evidence through the API's read-only tools and proposes a verdict; and a database. They run on Google Cloud in a managed Kubernetes cluster, with the database on Google's managed PostgreSQL service. Customers reach Hydra over HTTPS at our own domain. Our own installation is in the United States (Iowa). Running Hydra inside a customer's own environment, or split between the two, is planned.")]),
  ("Advice-only operation and the AI", DONE, [(UL, [
-  "Hydra is advice-only. It does not isolate hosts, disable accounts, block addresses or change anything in the customer's systems. Any action it suggests goes to a person for approval, and the person carries it out in the customer's own tools. A kill switch stops all actions at once.",
-  "An optional triage feature that can close routine alerts is off by default for evaluations and runs in a record-only mode first. It never closes an alert rated critical, has an hourly limit, and its decisions can be reversed.",
+  "Hydra is advice-only. It does not isolate hosts, disable accounts, block addresses or change anything in the customer's systems. Any action it suggests goes to a person, who carries it out in the customer's own tools. Connectors that could carry out an approved action exist, but we keep them locked off in our own settings. A kill switch also stops all actions at once.",
+  "Optional alert triage can work out which routine alerts could be closed. It starts in a record-only mode that changes nothing. If a customer turned it on, it would change only an alert's status inside Hydra, never one rated critical, and each decision could be reversed.",
   "Every verdict must cite the evidence it relies on. A fixed layer of detection rules checks the model's answer, and Hydra answers \"needs context\" when it cannot decide.",
-  "Alert content is treated as untrusted data: the AI is instructed not to follow any instruction found inside an alert, which protects against prompt injection.",
+  "Alert content is treated as untrusted data: the AI is instructed not to follow instructions found inside an alert, and fixed code decides which tools it can use. This lowers the risk of prompt injection but does not remove it.",
   "When model processing is enabled, alerts are read by an open model that we run ourselves in our Google Cloud environment. We do not use Google Vertex AI. We do not train AI models on customer data.",
-  "Analysts can mark each verdict Agree or Disagree. During an evaluation we report agreement, and any attack Hydra dismissed, to the customer every week."])]),
+  "Analysts can mark each verdict Agree or Disagree, so disagreements can be reviewed."])]),
  ("Identity and access", DONE, [(UL, [
   "Sign-in is handled by an identity provider (Clerk), with multi-factor authentication available and enforceable for a whole workspace.",
   "Hydra has five roles: viewer, analyst, manager, admin and owner. Reading, investigating, approving actions and changing configuration are separate permissions, so a person gets only what they need.",
@@ -48,8 +51,8 @@ SECTIONS = [
   "**Separation between customers (In progress).** Each customer's data sits in its own workspace and every query is scoped to that workspace in the application. Database row-level security policies are applied in production; we are confirming that they are enforced under the application's database account, and will report the result.",
   "**Encryption (In place).** Traffic to Hydra uses HTTPS only, with a managed certificate and a strict transport security header. The database and storage encrypt data at rest. Credentials that customers store in Hydra to connect their tools are additionally encrypted by Hydra with AES-256-GCM.",
   "**Secrets (In place).** Keys and passwords are kept out of the source code and delivered to the services at run time.",
-  "**What we ask for (In place).** Hydra reads alert details, not file contents, email contents, passwords or payment card data, and we ask customers not to send those. Connectors read from the customer's tools with read-only access.",
-  "**Return and deletion (In place by agreement).** When an agreement ends we delete the customer's data within 30 days and from backups within 90 days, and confirm in writing if asked."])]),
+  "**What we ask for (In place).** Hydra is designed to read alert details, not file contents, email contents, passwords or payment card data, and we ask customers not to send those. Connectors read from the customer's tools with read-only access.",
+  "**Return and deletion (In progress).** Customer agreements will set the dates for returning and deleting data. We have not yet built and tested one process that covers the live database, backups and long-term AI records, and we will not promise dates until we have."])]),
  ("Infrastructure and network", None, [(UL, [
   "Services run in containers as non-root users, with a restricted set of system privileges (In place).",
   "A default-deny network policy blocks traffic between services unless it is explicitly allowed, so a compromise of one service does not give free movement to the others (In place).",
@@ -57,24 +60,24 @@ SECTIONS = [
   "Standard security headers are set on the web application: HSTS, a content security policy, frame denial, content-type protection and a strict referrer policy (In place). We are tightening the content security policy further (In progress).",
   "A web application firewall and shared rate limiting at the network edge are planned. Rate limiting is applied in the application today (Planned for the edge)."])]),
  ("Building and changing the software", None, [(UL, [
-  "Changes are made by pull request and tested before release (In place). Review by a second person on every change is being made mandatory (In progress). The code has more than 600 automated tests, including tests of customer separation and of the safeguards that stop Hydra acting on its own.",
+  "Changes are made by pull request, and we run the tests before release (In place). Review by a second person on every change is being made mandatory (In progress). The code has more than 900 automated tests, including tests of customer separation and of the safeguards that stop Hydra acting on its own.",
   "Releases use images that are identified by a commit and cannot change after they are built, and a release script that rolls back by itself if the new version does not start (In place).",
   "A database backup is taken before each release (In place). Database changes are applied automatically as the new version starts.",
-  "Dependencies are audited on each release, and high or critical findings are fixed before the release or within 14 days (In progress: we are completing an update of our main framework and database packages).",
-  "Automated checks on every pull request and protected branches are being set up (In progress)."])]),
+  "Dependencies are audited on each release, and we aim to fix high or critical findings first (In progress).",
+  "Automatic checks on every pull request are written but not running on our code host yet, and protected branches are still to be set up (In progress)."])]),
  ("Logging, audit and monitoring", None, [(UL, [
-  "**Audit trail (In place).** Every action Hydra takes, every decision a person makes and every configuration change is recorded. Each entry includes the hash of the one before it, so a changed or deleted entry can be detected. Customers can see their workspace's audit trail.",
+  "**Audit trail (In place).** Hydra records what it does, the decisions people make and changes to its settings. Each entry includes the hash of the one before it, so a changed or deleted entry can be detected. Customers can see their workspace's audit trail.",
   "**System logs (In place).** Application and platform logs go to Google Cloud logging.",
   "**Alerts (In progress).** We are adding alerts for crashes, failed sign-ins and unusual traffic, and a rota for who responds."])]),
  ("Backups, recovery and availability", None, [(UL, [
-  "Automated daily database backups are kept for 14 days, and a backup is taken before every release (In place).",
-  "We will test a restore from backup into a clean database at least twice a year. The first drill is scheduled (In progress).",
-  "Point-in-time recovery, a database that survives the loss of a zone, more than one running copy of the service, and agreed recovery targets are planned before we offer a service level agreement (Planned). During an evaluation we do not promise a service level."])]),
- ("Security incidents", DOING, [(P, "We are writing an incident response procedure that covers how we detect, contain and investigate an incident, who decides, and how we notify customers and regulators. The commitment we make now, in our data processing agreement, is to tell a customer without undue delay and within 48 hours after we become aware of a breach affecting its data, with the details we have, and to help the customer to investigate and report it.")]),
+  "While the hosted installation is running, the database is backed up daily and 14 backups are kept. A backup is also taken before every release (In place).",
+  "We plan to test a restore from backup into a clean database at least twice a year. We have not completed the first one (In progress).",
+  "Point-in-time recovery, a database that survives the loss of a zone, more than one running copy of the service, and agreed recovery targets are planned before we offer a service level agreement (Planned)."])]),
+ ("Security incidents", DOING, [(P, "We are writing an incident response procedure that covers how we detect, contain and investigate an incident, who decides, and how we notify customers and regulators. Our customer agreements will state how quickly we tell a customer about a breach affecting its data. We will fix that time once the procedure has been tested and reviewed by our lawyer.")]),
  ("Independent assurance and licensing", None, [(UL, [
-  "**Independent penetration test (Planned),** during the first evaluations.",
+  "**Independent penetration test (Planned).**",
   "**ISO 27001 and SOC 2 (Planned).** We are scoping both, have not started, and do not hold either.",
-  f"**Licence (In progress).** {CO} is incorporated in Ghana. We plan to run Hydra for customers ourselves, under a licence from Ghana's Cyber Security Authority for managed cybersecurity services, and applying for it is one of our next steps. We do not hold the licence. Free, advice-only shadow evaluations can start before we are licensed: in our view they are not a licensed service under section 49 of the Cybersecurity Act, 2020, because they are not provided for reward. We are confirming this with our lawyer. We will not run Hydra as a paid service for a customer until we are licensed. Today we do not operate a customer's security operations centre: the customer's own analysts run the monitoring and Hydra advises.",
+  "**Licence (In progress).** " + company.STATUS[0].upper() + company.STATUS[1:] + f" We plan to run Hydra for customers ourselves, under a licence from Ghana's Cyber Security Authority for managed cybersecurity services, and applying for it is one of our next steps. We do not hold the licence, and we do not operate any customer's security operations centre. " + OFFER,
   "**Data protection registration (Planned).** We are not yet registered as a data controller and processor with Ghana's Data Protection Commission. It is one of our next steps, and we will register before any customer's real data reaches Hydra."])]),
  ("Where data goes and who handles it", None, [(T, [("Provider", "What it does", "Where"),
   ("Google Cloud", "Hosts Hydra, its database, storage, backups and the AI models we operate", "United States (Iowa)"),
@@ -82,8 +85,10 @@ SECTIONS = [
   ("Brevo", "Email notifications, only if enabled", "European Union"),
   ("mNotify", "Text-message notifications, only if enabled", "Ghana"),
   ("AbuseIPDB, VirusTotal, Tenable", "Reputation lookups, only for the providers the customer sets up. AbuseIPDB and VirusTotal are sent public IP addresses (VirusTotal also domain names and file hashes), never a private address. Tenable is sent the name or address of a host on the alert", "United States"),
-  ("rdap.org and domain registries", "Domain registration date. Domain names found on alerts are sent. On by default; a workspace can switch it off", "Worldwide")]),
-  (P, "We will tell customers 14 days before adding a provider that handles their data.")]),
+  ("rdap.org and domain registries", "Domain registration date. Domain names found on alerts are sent. On by default; a workspace can switch it off", "Worldwide"),
+  ("urlscan.io", "Checks a web address on an alert, only if the customer turns it on and uses its own account", "European Union"),
+  ("Jira, ServiceNow, PagerDuty", "Opens a ticket, only if the customer connects its own account", "Where the customer's account is held")]),
+  (P, "No customer data goes to these providers today. Customer agreements will say how much notice we give before adding one.")]),
  ("Reporting a security issue and contact", None, [(P, "To report a vulnerability or ask a security question, write to security@radiantinnovatech.com. We reply within two business days and do not take action against people who report in good faith. For privacy matters, write to privacy@radiantinnovatech.com."),
   (P, f"{CO}, Accra, Ghana.{company.DETAILS}")]),
 ]

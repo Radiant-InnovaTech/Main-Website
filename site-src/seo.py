@@ -6,7 +6,7 @@ import company
 
 SITE = "https://radiantinnovatech.com"
 OG_IMAGE = "/assets/brand/hydra-share.png"  # drawn from site-src/share-image.html, 1200 x 630
-OG_ALT = "Hydra investigates every alert and shows its working."
+OG_ALT = "Security alert investigations, with the evidence to back them up."
 # The day the pages last changed in a way a reader would notice. Change it when they do; search engines ignore dates that move for no reason.
 PAGES_UPDATED = "2026-12-25"
 PDF_UPDATED = "2026-12-25"
@@ -17,7 +17,7 @@ def plain(t):
     return re.sub(r"\[([^\[\]]+?)\]\((/[^)\s]*)\)", r"\1", t)
 
 def organization():
-    legal = {"legalName": company.NAME, **({"identifier": company.NUMBER} if company.NUMBER else {})}
+    legal = {"legalName": company.NAME, "identifier": company.NUMBER} if company.DONE else {}
     return {**legal, "@type": "Organization", "@id": ORG, "name": "Hydra", "url": SITE + "/",
             "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/apple-touch-icon.png"},
             "description": "Hydra builds an AI analyst for security teams, in Accra, Ghana.",
@@ -35,7 +35,7 @@ def json_ld(p, founders=()):
     if path == "/":
         page["about"] = {"@id": APP}
         graph.append({"@type": "SoftwareApplication", "@id": APP, "name": "Hydra", "applicationCategory": "SecurityApplication", "operatingSystem": "Web",
-                      "url": SITE + "/", "description": p["description"], "creator": {"@id": ORG}, "creativeWorkStatus": "Early stage: works in our lab, no customers yet"})
+                      "url": SITE + "/", "description": p["description"], "creator": {"@id": ORG}, "creativeWorkStatus": "Pre-commercial: tested in our lab, no live customer deployments"})
     else:
         h1 = next(plain(b[1]) for b in p["blocks"] if b[0] == "h1")
         page["breadcrumb"] = {"@type": "BreadcrumbList", "itemListElement": [

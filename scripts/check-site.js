@@ -9,10 +9,10 @@ const ROOT = path.join(__dirname, '..', 'public-site');
 const BANNED = [
   'In-VPC', 'in-VPC', 'WORM', 'HIPAA', 'HSM-', 'constellation', 'Constellation', 'reasoning core', 'operational intelligence',
   'persistent operational memory', 'Blueprint Demo', '<1 min', '< 1 min', 'under 60 seconds', '97.3%', '1.2M events', 'SOC 2 Type II',
-  'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant', 'InnovaTech', 'Innovatech', 'Nexus', 'Telecel', // Telecel is not to be named; the rest are the old names; the domain is lower case, so it passes
+  'not provided for reward', 'section 49', 'can start before we are licensed', 'shadow evaluations can start', 'pilots in the pipeline', 'Production now runs', 'Confidence 62/100', 'nobody pays us', 'military-grade', 'seamless', 'cutting-edge', 'world-class', 'Radiant', 'InnovaTech', 'Innovatech', 'Nexus', 'Telecel', // Telecel is not to be named; the rest are the old names; the domain is lower case, so it passes
 ];
 const SITE = 'https://radiantinnovatech.com';
-const failures = { company: [], seo: [], placeholders: [], legal: [], claims: [], links: [], structure: [], voice: [] };
+const failures = { company: [], dataprotection: [], review: [], seo: [], placeholders: [], legal: [], claims: [], links: [], structure: [], voice: [] };
 
 function walk(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
@@ -36,7 +36,9 @@ for (const f of texts) {
   const t = fs.readFileSync(f, 'utf8');
   if (/\[\[/.test(t)) failures.placeholders.push(`${rel(f)}: ${(t.match(/\[\[/g) || []).length} placeholder(s) left`);
   if (/LEGAL-REVIEW-PENDING/.test(t)) failures.legal.push(`${rel(f)}: waiting for legal review`);
-  if (/INCORPORATION-DETAILS-PENDING/.test(t)) failures.company.push(`${rel(f)}: says we are incorporated; fill in site-src/company.py first`);
+  if (/INCORPORATION-DETAILS-PENDING/.test(t)) failures.company.push(`${rel(f)}: needs the certificate details; fill in site-src/company.py first`);
+  if (/DATA-PROTECTION-REGISTRATION-PENDING/.test(t)) failures.dataprotection.push(`${rel(f)}: collects personal data; fill in DPC_NUMBER in site-src/company.py or pause the forms`);
+  if (/incorporated in Ghana/i.test(t) && /INCORPORATION-DETAILS-PENDING/.test(t)) failures.company.push(`${rel(f)}: says we are incorporated before the certificate details are in`);
   for (const b of BANNED) {
     if (t.includes(b)) failures.claims.push(`${rel(f)}: contains "${b}"`);
   }
@@ -84,6 +86,8 @@ for (const f of pages) {
   try { JSON.parse(ld)['@graph'].length; } catch { say('structured data is missing or not valid JSON'); }
 }
 for (const u of listed) if (!resolves(u.replace(SITE, ''))) failures.seo.push(`sitemap.xml: ${u} does not exist`);
+
+if (!pages.some((f) => /Last reviewed: /.test(fs.readFileSync(f, 'utf8')))) failures.review.push('no page says when it was last reviewed; fill in REVIEWED in site-src/company.py after a real review');
 
 let bad = 0;
 for (const [k, list] of Object.entries(failures)) {
