@@ -17,7 +17,7 @@ def privacy(analytics_on):
  "blocks": [
   ("h1", "Privacy notice"),
   ("lead", "This notice explains what personal data we collect, why, who sees it, how long we keep it, and what rights you have under Ghana's Data Protection Act, 2012 (Act 843). It covers this website and, once your organisation gives you an account, Hydra itself."),
-  ("small", "Effective 25 November 2026. Version 1.1. Version 1.1 adds the reputation, domain-age and threat-feed providers to sections 4, 6 and 7."),
+  ("small", f"{company.LEGAL_EFFECTIVE} Version 1.2. Version 1.2 gives the company's registered name, {company.NAME}. Version 1.1 added the reputation, domain-age and threat-feed providers to sections 4, 6 and 7."),
 
   ("h2", "1. Who we are"),
   ("p", f"{company.NAME} makes Hydra, software that investigates security alerts. In this notice, \"we\" means {company.NAME}. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
@@ -91,7 +91,7 @@ def privacy(analytics_on):
 
   ("h2", "13. Contact"),
   ("p", f"{company.NAME}, Accra, Ghana. Email: privacy@radiantinnovatech.com."),
-  ("small", "Last updated: 25 November 2026. Owner: Priscilla Anane. This notice has not yet been reviewed by a Ghanaian lawyer."),
+  ("small", "Last updated: 25 December 2026. Owner: Priscilla Anane. This notice has not yet been reviewed by a Ghanaian lawyer."),
  ]}
 
 
@@ -102,7 +102,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
  "blocks": [
   ("h1", "Terms of use"),
   ("lead", "These terms cover your use of this website. They do not cover Hydra itself. Hydra is not on sale yet, and when it is, it will come with its own agreement."),
-  ("small", "Effective 21 October 2026. Version 1.0."),
+  ("small", f"{company.LEGAL_EFFECTIVE} Version 1.1. Version 1.1 gives the company's registered name, {company.NAME}."),
 
   ("h2", "1. Who we are"),
   ("p", f"This website belongs to {company.NAME}, a company incorporated in Ghana and based in Accra." + company.DETAILS),
@@ -133,5 +133,5 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
 
   ("h2", "10. Changes and law"),
   ("p", "We may update these terms, and the date below shows the latest version. These terms are governed by the laws of Ghana, and the courts of Ghana have jurisdiction over any dispute about them."),
-  ("small", "Last updated: 21 October 2026. Owner: Priscilla Anane. These terms have not yet been reviewed by a Ghanaian lawyer."),
+  ("small", "Last updated: 25 December 2026. Owner: Priscilla Anane. These terms have not yet been reviewed by a Ghanaian lawyer."),
  ]}

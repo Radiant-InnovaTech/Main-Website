@@ -6,6 +6,9 @@ NAME = "Hydra AI SOC"  # as filed (Samuel, 25 December 2026); check it, and any 
 NUMBER = ""   # the company registration number
 ADDRESS = ""  # the registered office address
 
+# The first line of the privacy notice and the terms. On launch day, put the date here: "Effective 5 January 2027."
+LEGAL_EFFECTIVE = "Effective from the day this version is published on our website."
+
 DONE = bool(NAME and NUMBER and ADDRESS)
 MARKER = "INCORPORATION-DETAILS-PENDING"
 DETAILS = f" Company number: {NUMBER}. Registered office: {ADDRESS}." if DONE else ""
