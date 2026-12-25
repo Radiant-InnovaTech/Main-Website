@@ -1,5 +1,5 @@
 """Lays out the home page. The words come from HOME in pages.py; this file only decides how they are shown.
-The investigation in the hero is the lab investigation from /assets/screenshots/investigation-lsass.png. The points Hydra gives each finding are left out on purpose."""
+The investigation in the hero is the lab investigation from /assets/screenshots/hydra-investigation.png (Investigation tab). The points Hydra gives each finding are left out on purpose."""
 import hashlib, html
 
 SETTINGS = [  # outcome counts from assets/results/qwen-2026-10-25.json and the table on the results page
@@ -28,7 +28,7 @@ def case_panel():
     claims = "".join(f'<li><button type="button" data-cites="{n}"><span>{html.escape(t)}</span><span class="cite">step {n}</span></button></li>' for n, t in CLAIMS)
     return f'''<figure class="case" id="case">
 <div class="case-work"><p class="case-cap">What Hydra looked at</p><ol>{steps}</ol></div>
-<div class="case-verdict"><p class="verdict"><strong>True positive</strong><span>Evidence score 62/100</span></p>
+<div class="case-verdict"><p class="verdict"><strong>Likely malicious</strong><span>Evidence score 62/100</span></p>
 <p class="case-cap">What the verdict cites. Pick a line to see where it came from.</p><ul>{claims}</ul></div>
 <figcaption>A real investigation from our lab, on recorded public attack test data with a made-up laptop and user.</figcaption>
 </figure>'''
@@ -85,7 +85,7 @@ def home_body(blocks, render):
 {one(0,"h1")}{one(0,"lead")}<div class="h-act">{one(0,"cta")}{one(0,"link")}</div>{one(0,"small")}{one(0,"eyebrow")}</div>{case_panel()}</div></section>''',
     f'''<section class="h-problem"><div class="wrap split">{one(1,"h2")}<div class="big">{one(1,"p",0)}</div><div class="side">{one(1,"p",1)}</div></div></section>''',
     f'''<section class="h-path"><div class="wrap">{one(2,"h2")}<div class="path" data-path>{one(2,"ol")}</div></div></section>''',
-    f'''<section class="h-open" id="investigation"><div class="wrap split-even"><div>{one(3,"h2")}{one(3,"p")}{SCALE}</div>{one(3,"figure")}</div></section>''',
+    f'''<section class="h-open" id="investigation"><div class="wrap"><div class="split-even">{one(3,"h2")}<div>{one(3,"p")}</div></div>{one(3,"figure")}{SCALE}</div></section>''',
     f'''<section class="h-charge"><div class="wrap split-even"><div>{one(4,"h2")}{many(4,"p")}</div>{audit_demo()}</div></section>''',
     f'''<section class="h-who"><div class="wrap">{one(5,"h2")}<div class="now-next"><div class="now">{one(5,"p",0)}</div><div class="next">{many(5,"p",1)}{one(5,"small")}</div></div></div></section>''',
     f'''<section class="h-measured"><div class="wrap">{one(6,"h2")}<div class="m-text wide">{one(6,"p",0)}</div>{dots(SETTINGS[0], tabs=2)}<div class="m-text wide">{one(6,"p",1)}{one(6,"link")}</div></div></section>''',

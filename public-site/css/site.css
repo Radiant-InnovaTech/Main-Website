@@ -141,9 +141,11 @@ main>section{padding:var(--gap) 0}
   .path li:nth-child(3)::after{right:0}
 }
 .h-open figure{margin:0}
-.h-open figure img{background:var(--tile);border:0;border-radius:6px;max-width:none}
+.h-open .app{margin:2.5rem 0 0}
+.h-open figure img{background:var(--tile);border:0;border-radius:8px;max-width:none}
+@media(max-width:700px){.h-open figure img{max-width:420px;margin:0 auto}}
 figcaption{font-size:.92rem;color:var(--muted);margin-top:.75rem}
-.scale{margin-top:3.5rem}
+.scale{margin-top:4.5rem;max-width:44rem}
 .scale-bar{position:relative;display:flex;height:22px}
 .scale-own{width:100%;background:linear-gradient(90deg,#D9E6EC,var(--attack))}
 .scale-more{width:20%;background:repeating-linear-gradient(115deg,#D0DBE4 0 2px,transparent 2px 8px)}

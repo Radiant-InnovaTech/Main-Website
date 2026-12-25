@@ -36,8 +36,8 @@ HOME = {
   ]),
 
   ("h2", "An investigation, opened"),
-  ("figure", "/assets/screenshots/investigation-lsass.png|A Hydra investigation of a credential-dumping alert: four numbered steps, the verdict 'True positive' with a score of 62 out of 100, the reason for the score, and what the verdict cites.",
-             "A real investigation from our lab, run on recorded public attack test data with a made-up laptop and user. Each line of evidence points to a numbered step. This screen still calls the evidence score \"Confidence\"."),
+  ("figure", "/assets/screenshots/hydra-investigation.png|The Hydra app showing a credential-dumping alert on a made-up laptop. Hydra's reading is 'Likely malicious', 62 of 100, with its reasons in plain words, buttons to agree or disagree, and next steps for a person.",
+             "The Hydra app today, showing a result from our lab: recorded public attack test data with a made-up laptop, user and bank. The app labels the evidence score \"Confidence\"."),
 
   ("p", "The evidence score runs from 0 to 100 and measures how much evidence points to an attack. It is not a probability. It rises when the event shows attack patterns or other alerts agree, and falls when the event matches routine activity."),
 

@@ -287,6 +287,9 @@ def render_block(b, p):
             return f'<figure>{DIAGRAM}<figcaption>{inline(b[2])}</figcaption></figure>'
         if b[1].startswith("/assets/"):
             src, alt = b[1].split("|", 1)
+            if p["path"] == "/":  # the whole app on a wide screen, the phone view on a phone, so the words stay readable
+                return (f'<figure class="app"><picture><source media="(max-width:700px)" srcset="{src.replace(".png", "-phone.png")}" width="780" height="1520">'
+                        f'<img src="{src}" alt="{html.escape(alt)}" width="2880" height="1800" decoding="async"></picture><figcaption>{inline(b[2])}</figcaption></figure>')
             return f'<figure><img src="{src}" alt="{alt}" width="666" height="659" decoding="async"><figcaption>{inline(b[2])}</figcaption></figure>'
         return f'<figure><p class="todo-image">{inline(b[1])}</p><figcaption>{inline(b[2])}</figcaption></figure>'
     if k == "faq": return "".join(f"<h3>{inline(q)}</h3><p>{inline(a)}</p>" for q, a in b[1])
