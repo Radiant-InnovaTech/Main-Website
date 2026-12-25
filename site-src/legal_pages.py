@@ -20,7 +20,7 @@ def privacy(analytics_on):
   ("small", "Effective 25 November 2026. Version 1.1. Version 1.1 adds the reputation, domain-age and threat-feed providers to sections 4, 6 and 7."),
 
   ("h2", "1. Who we are"),
-  ("p", "We make Hydra, software that investigates security alerts. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
+  ("p", f"{company.NAME} makes Hydra, software that investigates security alerts. In this notice, \"we\" means {company.NAME}. We are incorporated in Ghana and based in Accra." + company.DETAILS + " You can reach us about privacy at privacy@radiantinnovatech.com."),
   ("p", "For the data in section 2 we decide how it is used, so we are the data controller. For the security alerts an organisation sends into Hydra (section 4), that organisation decides how the data is used and we process it for them, so they are the controller and we are the processor. Hydra is in our lab today and has no customers yet."),
   ("p", "**Registration.** We are not yet registered with Ghana's Data Protection Commission as a data controller. Registering is one of our next steps. The early access and contact forms collect the details described in section 2. If you write or call us, we use what you send only to reply."),
 
@@ -90,7 +90,7 @@ def privacy(analytics_on):
   ("p", "We will update this notice when what we do changes and say at the top when it was last updated. If a change is important, we will tell the people affected directly."),
 
   ("h2", "13. Contact"),
-  ("p", "Hydra, Accra, Ghana. Email: privacy@radiantinnovatech.com."),
+  ("p", f"{company.NAME}, Accra, Ghana. Email: privacy@radiantinnovatech.com."),
   ("small", "Last updated: 25 November 2026. Owner: Priscilla Anane. This notice has not yet been reviewed by a Ghanaian lawyer."),
  ]}
 
@@ -105,7 +105,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
   ("small", "Effective 21 October 2026. Version 1.0."),
 
   ("h2", "1. Who we are"),
-  ("p", "This website belongs to Hydra, a company incorporated in Ghana and based in Accra." + company.DETAILS),
+  ("p", f"This website belongs to {company.NAME}, a company incorporated in Ghana and based in Accra." + company.DETAILS),
 
   ("h2", "2. Using this website"),
   ("p", "You may read it, link to it and share its pages. Please do not copy the site as a whole, scrape it at volume, try to break into it or overload it, or use it to send us anything unlawful."),
@@ -117,7 +117,7 @@ TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
   ("p", "We try to keep the site correct, and we say on each page when it was last reviewed. We can still be wrong, and we may change the site without notice. Please check anything that matters with us before you rely on it."),
 
   ("h2", "5. Our content"),
-  ("p", "The text, diagrams, screenshots, name and logo on this site belong to Hydra or are used with permission. You may quote short extracts if you link back to the page you took them from. For anything more, ask us first."),
+  ("p", f"The text, diagrams, screenshots, name and logo on this site belong to {company.NAME} or are used with permission. You may quote short extracts if you link back to the page you took them from. For anything more, ask us first."),
 
   ("h2", "6. Links to other sites"),
   ("p", "We link to other websites. We do not control them and we are not responsible for what they say or do."),

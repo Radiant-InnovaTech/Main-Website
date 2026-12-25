@@ -171,7 +171,7 @@ FOOTER = '''<footer class="site-footer"><div class="wrap">
 <div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Talk to us</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/pages/privacy.html">Privacy notice</a></li><li><a href="/pages/terms.html">Terms of use</a></li><li><a href="/.well-known/security.txt">Report a vulnerability</a></li></ul></div>
 </div>
-<p class="copy">&copy; 2026 Hydra</p>
+<p class="copy">&copy; 2026 ''' + company.NAME + '''</p>
 </div></footer>'''
 
 FORM_JS = '''<script>

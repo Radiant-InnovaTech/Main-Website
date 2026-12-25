@@ -518,7 +518,7 @@ ABOUT = {
   ("p", "We are working on each of these. We will update this list as they change."),
 
   ("h2", "The company"),
-  ("p", "Hydra is incorporated in Ghana and based in Accra." + company.DETAILS),
+  ("p", f"{company.NAME} is the company behind Hydra. It is incorporated in Ghana and based in Accra." + company.DETAILS),
   ("cta", "Talk to us", "/pages/contact.html"),
   ("small", "Last reviewed: 21 October 2026 by Samuel Maclar. Each founder has read their own entry."),
  ]}

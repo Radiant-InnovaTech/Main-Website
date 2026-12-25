@@ -17,7 +17,7 @@ def plain(t):
     return re.sub(r"\[([^\[\]]+?)\]\((/[^)\s]*)\)", r"\1", t)
 
 def organization():
-    legal = {"legalName": company.NAME, "identifier": company.NUMBER} if company.DONE else {}
+    legal = {"legalName": company.NAME, **({"identifier": company.NUMBER} if company.NUMBER else {})}
     return {**legal, "@type": "Organization", "@id": ORG, "name": "Hydra", "url": SITE + "/",
             "logo": {"@type": "ImageObject", "url": SITE + "/assets/brand/apple-touch-icon.png"},
             "description": "Hydra builds an AI analyst for security teams, in Accra, Ghana.",
