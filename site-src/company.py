@@ -5,7 +5,7 @@ NAME = "Hydra AI SOC Limited Company"  # as on the filed forms (Samuel, 25 Decem
 NUMBER = ""   # the company registration number, from the certificate
 ADDRESS = ""  # the registered office address
 DPC_NUMBER = ""  # the Data Protection Commission registration number. Act 843, section 53: no processing before it
-REVIEWED = ""  # after a real review: "Last reviewed: 12 January 2027 by Samuel Maclar."
+REVIEWED = "Last reviewed: 31 December 2026 by Samuel Maclar."  # change only after a real review
 
 # The first line of the privacy notice and the terms. On launch day, put the date here: "Effective 5 January 2027."
 LEGAL_EFFECTIVE = "Effective from the day this version is published on our website."
