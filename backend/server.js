@@ -6,6 +6,7 @@ require('dotenv').config();
 const express      = require('express');
 const cors         = require('cors');
 const helmet       = require('helmet');
+const compression  = require('compression');
 const morgan       = require('morgan');
 const { v4: uuidv4 } = require('uuid');
 const jwt          = require('jsonwebtoken');
@@ -149,16 +150,20 @@ app.use(helmet({
   },
 }));
 
-app.use(cors({
+app.use(cors((req, done) => done(null, {
   origin: (origin, cb) => {
     // Allow requests with no Origin (curl, Postman, server-to-server)
     if (!origin) return cb(null, true);
     if (ALLOWED_ORIGINS.includes(origin)) return cb(null, true);
+    // The site asking itself: browsers send Origin for fonts even then, and a preview address is not in the list.
+    let host; try { host = new URL(origin).hostname; } catch { /* not an address: refused below */ }
+    if (host && host === req.hostname) return cb(null, true);
     cb(new Error(`CORS: Origin ${origin} not allowed`));
   },
   credentials: true,
-}));
+})));
 
+app.use(compression());
 app.use(morgan(NODE_ENV === 'production' ? 'combined' : 'dev'));
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true, limit: '1mb' }));
@@ -380,9 +385,9 @@ A founder will write to you at this address. If you have a question before then,
 
 How we work with a new team: https://radiantinnovatech.com/pages/working-with-us.html
 
-Radiant InnovaTech, Accra, Ghana`;
+Hydra, Accra, Ghana`;
   return {
-    from:    `"Radiant InnovaTech" <${SMTP_FROM}>`,
+    from:    `"Hydra" <${SMTP_FROM}>`,
     to:      entry.email,
     subject: 'You are on the Hydra early access list',
     html: `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><title>Hydra early access</title></head>
@@ -394,7 +399,7 @@ Radiant InnovaTech, Accra, Ghana`;
 <p>We are talking to two to four security teams about a free six-week shadow evaluation: Hydra reads your alerts, records what it would conclude, and changes nothing. We cannot give you a start date yet. Free shadow evaluations can start before we are licensed: in our view they are not a licensed service, because they are not provided for reward, and we are confirming this with our lawyer.</p>
 <p>A founder will write to you at this address. If you have a question before then, reply to this email.</p>
 <p><a href="https://radiantinnovatech.com/pages/working-with-us.html" style="color:#02727A;">How we work with a new team</a></p>
-<p style="font-size:12px;color:#4A5B6B;margin-top:24px;">Radiant InnovaTech, Accra, Ghana</p>
+<p style="font-size:12px;color:#4A5B6B;margin-top:24px;">Hydra, Accra, Ghana</p>
 </div></body></html>`,
     text,
   };
@@ -455,7 +460,7 @@ function buildTeamNotificationEmail(entry) {
     ${entry.use_case ? `<div class="uc-label">Use Case / Notes</div><div class="uc">${escHtml(entry.use_case)}</div>` : ''}
     <a class="cta" href="https://radiantinnovatech.com/admin/" target="_blank">View in Admin Dashboard →</a>
   </div>
-  <div class="footer">Radiant InnovaTech website · Auto-generated notification</div>
+  <div class="footer">Hydra website · Auto-generated notification</div>
 </div>
 </body>
 </html>`,
@@ -489,19 +494,19 @@ Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf 
 
 A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.
 
-Radiant InnovaTech, Accra, Ghana`;
+Hydra, Accra, Ghana`;
   return {
-    from:    `"Radiant InnovaTech" <${SMTP_FROM}>`,
+    from:    `"Hydra" <${SMTP_FROM}>`,
     to:      entry.email,
     subject: 'We have your Hydra pilot application',
     text,
-    html: `<p>Hello ${escHtml(entry.full_name)},</p><p>Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf of ${escHtml(entry.startup_name)}.</p><p>A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.</p><p style="font-size:12px;color:#4A5B6B">Radiant InnovaTech, Accra, Ghana</p>`,
+    html: `<p>Hello ${escHtml(entry.full_name)},</p><p>Thank you for applying for the Hydra pilot for the Axis Sprint cohort on behalf of ${escHtml(entry.startup_name)}.</p><p>A founder reads every application and will contact you at this address about next steps. If you have a question before then, reply to this email.</p><p style="font-size:12px;color:#4A5B6B">Hydra, Accra, Ghana</p>`,
   };
 }
 
 function buildOtpEmail(email, otp) {
   return {
-    from:    `"Radiant InnovaTech website admin" <${SMTP_FROM}>`,
+    from:    `"Hydra website admin" <${SMTP_FROM}>`,
     to:      email,
     subject: `Your admin login code: ${otp}`,
     html: `<!DOCTYPE html>
@@ -525,12 +530,12 @@ function buildOtpEmail(email, otp) {
 <div class="wrap">
   <div class="header"><h1>Admin Login Verification</h1></div>
   <div class="body">
-    <p class="note" style="margin-top:0;">Your one-time login code for the Radiant InnovaTech website admin dashboard:</p>
+    <p class="note" style="margin-top:0;">Your one-time login code for the Hydra website admin dashboard:</p>
     <div class="otp-box"><div class="otp">${otp}</div></div>
     <p class="note">This code expires in <strong style="color:#F1F5FB;">10 minutes</strong>. Do not share it with anyone.</p>
     <p class="note">If you did not request this code, ignore this email — your account is safe.</p>
   </div>
-  <div class="footer">Radiant InnovaTech · radiantinnovatech.com</div>
+  <div class="footer">Hydra · radiantinnovatech.com</div>
 </div>
 </body>
 </html>`,
@@ -1185,6 +1190,15 @@ const MOVED = {
 };
 app.get(Object.keys(MOVED), (req, res) => res.redirect(301, MOVED[req.path]));
 
+// One address per page, so search engines do not split the site in two. The API and the admin panel are left alone.
+app.use((req, res, next) => {
+  if (!['GET', 'HEAD'].includes(req.method) || /^\/(api|admin)(\/|$)/.test(req.path)) return next();
+  const home = req.path === '/index.html';
+  if (req.hostname !== 'www.radiantinnovatech.com' && !home) return next();
+  const url = home ? req.originalUrl.replace('/index.html', '/') : req.originalUrl;
+  res.redirect(301, req.hostname === 'www.radiantinnovatech.com' ? `https://radiantinnovatech.com${url}` : url);
+});
+
 // express.static skips dot-directories, so serve security.txt (RFC 9116) directly.
 app.get('/.well-known/security.txt', (_req, res) => {
   res.type('text/plain; charset=utf-8').sendFile(path.join(__dirname, '..', 'public-site', '.well-known', 'security.txt'));
@@ -1193,7 +1207,15 @@ app.get('/.well-known/security.txt', (_req, res) => {
 // The pilot form is reached only by link: tell search engines not to list it (the page says so too).
 app.use('/pilot', (_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 
-app.use(express.static(path.join(__dirname, '..', 'public-site')));
+// Pages and downloads are always re-checked. Files whose address carries a version (?v=) and fonts never change; other files keep for a day.
+app.use(express.static(path.join(__dirname, '..', 'public-site'), {
+  setHeaders: (res, file) => {
+    if (file.endsWith('404.html')) res.set('X-Robots-Tag', 'noindex');
+    if (file.endsWith('.woff2') || (res.req.query.v && !file.endsWith('.html'))) res.set('Cache-Control', 'public, max-age=31536000, immutable');
+    else if (/\.(html|txt|xml|pdf|json)$/.test(file)) res.set('Cache-Control', 'no-cache');
+    else res.set('Cache-Control', 'public, max-age=86400');
+  },
+}));
 app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1201,7 +1223,7 @@ app.use('/admin', express.static(path.join(__dirname, '..', 'admin')));
 // ─────────────────────────────────────────────────────────────────────────────
 app.use((req, res) => {
   if (req.method === 'GET' && !req.path.startsWith('/api/')) {
-    return res.status(404).sendFile(path.join(__dirname, '..', 'public-site', 'index.html'));
+    return res.status(404).sendFile(path.join(__dirname, '..', 'public-site', '404.html'));
   }
   res.status(404).json({ error: `Endpoint not found: ${req.method} ${req.path}` });
 });
@@ -1216,7 +1238,7 @@ app.use((err, req, res, _next) => {
 //  START
 // ─────────────────────────────────────────────────────────────────────────────
 const server = app.listen(PORT, '0.0.0.0', () => {
-  console.log(`[SERVER] Radiant InnovaTech website backend running in ${NODE_ENV} mode`);
+  console.log(`[SERVER] Hydra website backend running in ${NODE_ENV} mode`);
   console.log(`[SERVER] Listening on http://0.0.0.0:${PORT}`);
   console.log(`[SERVER] Health check: http://localhost:${PORT}/api/health`);
 });

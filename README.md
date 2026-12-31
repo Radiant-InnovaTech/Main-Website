@@ -1,8 +1,8 @@
-# Hydra website (Radiant InnovaTech)
+# Hydra website
 
-The public website for Hydra, the AI security analyst built by Radiant InnovaTech: https://www.radiantinnovatech.com
+The public website for Hydra, our AI security analyst: https://www.radiantinnovatech.com
 
-Hydra was previously called Radiant Nexus. Nothing here is the product itself; the platform lives in the `autonomous-ai-soc-copilot` repository.
+The company and the product are both called Hydra. Do not use the old names (Radiant Nexus, Radiant InnovaTech) in anything a visitor reads; only the domain, the email addresses and some cloud resource names still carry them. Nothing here is the product itself; the platform lives in the `autonomous-ai-soc-copilot` repository.
 
 ## How it is built
 
@@ -10,7 +10,11 @@ The site is static. The text lives in Python files and is turned into HTML. **Ed
 
 ```
 site-src/pages.py         page text: home, how it works, security, test results, about, contact, early access, working with us
+site-src/company.py       registered name, number and address: fill in before going live
 site-src/legal_pages.py   privacy notice and terms of use (drafts for a Ghanaian lawyer: keep the legal-review marker)
+site-src/home.py          the layout of the home page
+site-src/seo.py           what search engines and link previews are told
+site-src/security_overview.py  the Security Overview PDF (how to print it is at the top of the file)
 site-src/build_site.py    the builder, the resources and solutions pages, and the switches (forms, analytics)
 public-site/              the generated site, plus css/, js/, assets/, llms.txt, robots.txt, sitemap.xml
 scripts/check-site.js     the site check
@@ -18,6 +22,8 @@ backend/                  the small Node server: form submissions, admin one-tim
 admin/                    the admin panel for the form submissions
 Dockerfile, deploy-gcp.sh builds and deploys one Cloud Run service (project nexus-501421, service radiant-nexus-site)
 ```
+
+Titles, link previews, structured data and `sitemap.xml` come from `site-src/seo.py`. When a page changes in a way a reader would notice, move `PAGES_UPDATED` there.
 
 `public-site/llms.txt` is written by hand, not generated. Keep it in step with the pages.
 

@@ -7,36 +7,39 @@
 <meta name="description" content="Startups in the Axis Sprint cohort can apply here to try Hydra, our AI security analyst, in a pilot.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://radiantinnovatech.com/pilot/axis-sprint/">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Hydra"><meta property="og:title" content="Hydra pilot for the Axis Sprint cohort | Hydra"><meta property="og:description" content="Startups in the Axis Sprint cohort can apply here to try Hydra, our AI security analyst, in a pilot."><meta property="og:url" content="https://radiantinnovatech.com/pilot/axis-sprint/"><meta property="og:image" content="https://radiantinnovatech.com/assets/brand/og-image-light.png">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/assets/brand/favicon.ico" sizes="any"><link rel="icon" type="image/svg+xml" href="/assets/brand/favicon.svg"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site.css?v=20261127-pilot">
-<script src="/js/navigation.js" defer></script>
+<link rel="preload" href="/assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/site.css?v=41c521374b">
+<script src="/js/navigation.js?v=fb31171222" defer></script>
+<script src="/js/site.js?v=17300ed877" defer></script>
 </head>
-<body>
+<body class="p-pilot-axis-sprint has-form">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap bar">
-<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="34"></a>
+<a class="brand" href="/"><img src="/assets/brand/hydra-logo.svg" alt="Hydra" width="132" height="36"></a>
 <nav class="desktop-nav" aria-label="Main"><a href="/pages/how-it-works.html">How it works</a><a href="/pages/solutions.html">Who it is for</a><a href="/pages/security.html">Security</a><a href="/pages/our-test-results.html">Our test results</a><a href="/pages/working-with-us.html">Working with us</a><a href="/pages/about.html">About</a></nav>
-<div class="actions header-actions"><a class="btn btn-quiet" href="/waitlist/">Early access</a><a class="btn" href="/pages/contact.html">Talk to us</a></div>
+<div class="actions header-actions"><a class="btn" href="/pages/contact.html">Book a discovery call</a></div>
 <details class="mobile-menu">
 <summary><span>Menu</span><svg class="menu-icon" width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path class="menu-bars" d="M3 5h14M3 10h14M3 15h14"/><path class="menu-close" d="m4 4 12 12M16 4 4 16"/></svg></summary>
 <div class="mobile-panel"><nav aria-label="Main on mobile"><a href="/pages/how-it-works.html">How it works</a><a href="/pages/solutions.html">Who it is for</a><a href="/pages/security.html">Security</a><a href="/pages/our-test-results.html">Our test results</a><a href="/pages/working-with-us.html">Working with us</a><a href="/pages/about.html">About</a></nav>
-<div class="actions"><a class="btn" href="/pages/contact.html">Talk to us</a><a class="btn btn-quiet" href="/waitlist/">Early access</a></div></div>
+<div class="actions"><a class="btn" href="/pages/contact.html">Book a discovery call</a></div></div>
 </details>
 </div></header>
 <main id="main">
-<section class="hero"><div class="wrap narrow">
+<section class="hero"><svg class="shard" viewBox="30 30 592 670" aria-hidden="true"><g><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g><g transform="translate(652 0) scale(-1 1)"><path d="M40 209 L181 320 C215 347 239 390 239 440 V641 C132 563 47 489 39 389 Z"/><path d="M311 43 L106 157 L83 175 L210 280 C262 330 291 380 291 448 V677 L311 691 Z"/></g></svg><div class="wrap hero-in">
 <h1>Apply for the Hydra pilot</h1>
 <p class="lead">This form is for startups in the Axis Sprint cohort who want to try Hydra, our AI security analyst. It takes about ten minutes. A founder reads every application and will contact you about next steps.</p>
+<p>We are arranging discovery conversations and demonstrations using lab or synthetic data. Evaluations involving customer environments or real customer data are subject to the applicable regulatory, data protection and contractual requirements being satisfied.</p>
 </div></section>
-<section class="sec"><div class="wrap narrow">
+<div class="wrap no-toc">
+<div class="secs">
+<section class="sec" id="your-application">
 <h2>Your application</h2>
 <p>Questions marked optional can be left blank. Rough answers are fine; we will go through the details with you.</p>
 <form id="pilot-form" method="post" action="/api/pilot/submit" data-endpoint="/api/pilot/submit">
 <p class="visually-hidden" aria-hidden="true"><label>Leave this empty <input type="text" name="_hp" tabindex="-1" autocomplete="off"></label></p>
+<p class="hint">Please do not include passwords, keys, security logs or confidential customer information.</p>
 <fieldset class="form-section"><legend>About you and your startup</legend>
 <p><label for="pilot-form-startup_name">Startup name</label><input id="pilot-form-startup_name" name="startup_name" type="text" maxlength="200" autocomplete="organization" required></p>
 <p><label for="pilot-form-full_name">Your full name</label><input id="pilot-form-full_name" name="full_name" type="text" maxlength="200" autocomplete="name" required></p>
@@ -75,20 +78,21 @@
 <fieldset class="choice"><legend>Once the pilot ends, may we say your startup took part?</legend><div class="choices"><label><input type="radio" name="naming" value="Yes" required> <span>Yes</span></label><label><input type="radio" name="naming" value="Ask us first" required> <span>Ask us first</span></label><label><input type="radio" name="naming" value="No" required> <span>No</span></label></div></fieldset>
 <p><label for="pilot-form-notes">Anything else we should know? (optional)</label><textarea id="pilot-form-notes" name="notes" rows="5" maxlength="2000"></textarea></p>
 </fieldset>
-<p class="check"><label><input type="checkbox" name="consent" required> <span>I agree that Radiant InnovaTech may contact me and the people named above about this pilot, and I have their permission to share their details. <a href="/pages/privacy.html">Privacy notice</a></span></label></p>
+<p class="check"><label><input type="checkbox" name="consent" required> <span>I agree that Hydra may contact me and the people named above about this pilot, and I have their permission to share their details. <a href="/pages/privacy.html">Privacy notice</a></span></label></p>
 <p><button class="btn btn-lg" type="submit">Send application</button></p></form>
 <p class="form-success" role="status" tabindex="-1" hidden>Thank you. We have your application. A founder will contact you at the email you gave.</p>
 <p class="form-error" role="status" tabindex="-1" hidden>That did not send. Please try again, or write to samuelmaclar@radiantinnovatech.com.</p>
-</div></section>
+</section>
+</div></div>
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
 <div><img src="/assets/brand/hydra-logo-on-dark.svg" alt="Hydra" width="120" height="31"><p class="foot-line">An AI analyst for your security team. Built in Accra.</p></div>
 <div><h2>Hydra</h2><ul><li><a href="/pages/how-it-works.html">How it works</a></li><li><a href="/pages/solutions.html">Who it is for</a></li><li><a href="/pages/our-test-results.html">Our test results</a></li><li><a href="/pages/resources.html">Resources</a></li></ul></div>
-<div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Talk to us</a></li></ul></div>
+<div><h2>Company</h2><ul><li><a href="/pages/about.html">About</a></li><li><a href="/pages/security.html">Security</a></li><li><a href="/pages/working-with-us.html">Working with us</a></li><li><a href="/pages/contact.html">Contact</a></li><li><a href="/waitlist/">Evaluation list</a></li></ul></div>
 <div><h2>Legal</h2><ul><li><a href="/pages/privacy.html">Privacy notice</a></li><li><a href="/pages/terms.html">Terms of use</a></li><li><a href="/.well-known/security.txt">Report a vulnerability</a></li></ul></div>
 </div>
-<p class="copy">&copy; 2026 Radiant InnovaTech</p>
+<p class="copy">&copy; 2026 Hydra</p>
 </div></footer>
 <script>
 (function () {

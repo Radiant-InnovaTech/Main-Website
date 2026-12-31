@@ -1,6 +1,6 @@
 /* ============================================================
-   RADIANT NEXUS — GLOBAL DESIGN SYSTEM  (v2, 2026)
-   A product of Radiant InnovaTech.
+   HYDRA — GLOBAL DESIGN SYSTEM  (v2, 2026)
+   The website admin panel.
    Aesthetic: defense-grade operational console —
    Palantir Gotham · Linear · Vercel restraint.
    ------------------------------------------------------------
@@ -64,9 +64,9 @@
   --onyx: var(--bg-primary);
   --onyx2: var(--bg-secondary);
   --onyx3: var(--bg-surface);
-  --radiant: var(--accent);
-  --radiant-dim: var(--accent-dim);
-  --radiant-border: var(--accent-border);
+  --brand: var(--accent);
+  --brand-dim: var(--accent-dim);
+  --brand-border: var(--accent-border);
   --white: var(--text-primary);
   --muted: var(--text-secondary);
   --text: var(--text-primary);
