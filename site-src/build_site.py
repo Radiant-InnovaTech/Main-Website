@@ -21,7 +21,7 @@ PILOT_PATH = "/pilot/axis-sprint/"
 with open(os.path.join(REPO, "backend", "pilot-form.json")) as fh:
     PILOT_SPEC = json.load(fh)
 
-# Switches. The forms collect personal data, so they may go live only once company.DPC_NUMBER is filled: until then the
+# Switches. The forms collect personal data, so they need company.DPC_NUMBER or company.FORMS_BEFORE_DPC: without either, the
 # pages with a form carry a marker that stops deploy-gcp.sh. To launch without forms, set FORMS_PAUSED = True,
 # EARLY_ACCESS_ENABLED = False and PILOT_FORM_ENABLED = False. Fill MATOMO_* when our own
 # Matomo server is running; the privacy notice then says so and the content security policy needs
@@ -405,8 +405,8 @@ def page_html(p):
     # A download gets a new address when it changes, so nobody is handed an old copy their browser kept.
     body = re.sub(r'href="/(assets/(?:documents|results)/[^"?]+)"', lambda m: f'href="/{m[1]}?v={version(m[1])}"', body)
     legal = "<!-- LEGAL-REVIEW-PENDING: remove this line when Priscilla and the lawyer have approved this page -->\n" if p.get("legal_review") else ""
-    if not company.DONE and re.search("incorporated in Ghana|being registered in Ghana|being set up in Ghana", body): legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
-    if not company.DPC_NUMBER and "<form" in body: legal += f"<!-- {company.DPC_MARKER}: this page collects personal data. Fill in DPC_NUMBER in site-src/company.py, or pause the forms -->\n"
+    if not company.DONE and not company.LAUNCH_BEFORE_CERTIFICATE and re.search("incorporated in Ghana|being registered in Ghana|being set up in Ghana", body): legal += f"<!-- {company.MARKER}: fill in site-src/company.py from the certificate, then rebuild -->\n"
+    if not company.DPC_NUMBER and not company.FORMS_BEFORE_DPC and "<form" in body: legal += f"<!-- {company.DPC_MARKER}: this page collects personal data. Fill in DPC_NUMBER in site-src/company.py, or pause the forms -->\n"
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>

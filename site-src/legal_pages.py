@@ -1,11 +1,11 @@
 # The privacy notice and the terms of use. Same block syntax as pages.py.
-# ANALYTICS_ON is set by build_site.py. A draft for a Ghanaian lawyer to review: do not remove the
-# LEGAL-REVIEW-PENDING marker (legal_review) until they have.
+# ANALYTICS_ON is set by build_site.py. Approved by Priscilla and the lawyer (Samuel, 31 December 2026).
+# If the text changes in substance, set "legal_review": True on the page until they approve it again.
 
 import company
 
 WHO = (f'{company.NAME} makes Hydra, software that investigates security alerts. In this notice, "we" means {company.NAME}. We are incorporated in Ghana and based in Accra.' + company.DETAILS) if company.DONE else 'Hydra is software that investigates security alerts. In this notice, "we" means the team behind Hydra, based in Accra. Our company is being registered in Ghana, and this notice will give its registered name, number and address once that is complete.'
-REGISTRATION = f"We are registered with Ghana's Data Protection Commission as a data controller. Registration number: {company.DPC_NUMBER}." if company.DPC_NUMBER else "We are not yet registered with Ghana's Data Protection Commission as a data controller. Registering is one of our next steps, and we will complete it before we collect details through the forms on this website."
+REGISTRATION = f"We are registered with Ghana's Data Protection Commission as a data controller. Registration number: {company.DPC_NUMBER}." if company.DPC_NUMBER else "We are not yet registered with Ghana's Data Protection Commission as a data controller. Registering is one of our next steps."
 
 def privacy(analytics_on):
     cookies = ("This website sets no cookies. Hydra's sign-in uses the essential cookies of our sign-in provider, so you stay signed in and are protected against attacks. We use no advertising trackers anywhere, and no analytics or session recording inside Hydra, because its screens show our customers' confidential security information.")
@@ -16,7 +16,6 @@ def privacy(analytics_on):
     return {"file": "pages/privacy.html", "path": "/pages/privacy.html",
  "title": "Privacy notice | Hydra",
  "description": "What personal data we collect through this website and through the Hydra platform, why, who sees it, how long we keep it, and your rights.",
- "legal_review": True,
  "blocks": [
   ("h1", "Privacy notice"),
   ("lead", "This notice explains what personal data we collect, why, who sees it, how long we keep it, and what rights you have under Ghana's Data Protection Act, 2012 (Act 843). It covers this website and, once your organisation gives you an account, Hydra itself."),
@@ -102,7 +101,6 @@ def privacy(analytics_on):
 TERMS = {"file": "pages/terms.html", "path": "/pages/terms.html",
  "title": "Terms of use | Hydra",
  "description": "The terms for using this website. They do not cover Hydra itself, which is not on sale yet.",
- "legal_review": True,
  "blocks": [
   ("h1", "Terms of use"),
   ("lead", "These terms cover your use of this website. They do not cover Hydra itself. Hydra is not on sale yet, and when it is, it will come with its own agreement."),

@@ -10,6 +10,13 @@ REVIEWED = ""  # after a real review: "Last reviewed: 12 January 2027 by Samuel 
 # The first line of the privacy notice and the terms. On launch day, put the date here: "Effective 5 January 2027."
 LEGAL_EFFECTIVE = "Effective from the day this version is published on our website."
 
+# Launch decisions by Samuel, 31 December 2026. The site goes live before the certificate arrives (approved, certificate
+# expected in about 10 days), so the pages keep saying the company is being registered. The forms are on without a Data
+# Protection Commission number: Samuel says our lawyer confirmed it is not needed yet for what the forms collect.
+# Either one set to False brings back the marker that stops deploy-gcp.sh.
+LAUNCH_BEFORE_CERTIFICATE = True
+FORMS_BEFORE_DPC = True
+
 DONE = bool(NAME and NUMBER and ADDRESS)
 MARKER = "INCORPORATION-DETAILS-PENDING"
 DPC_MARKER = "DATA-PROTECTION-REGISTRATION-PENDING"
