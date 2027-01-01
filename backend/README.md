@@ -1,6 +1,6 @@
-# Radiant Nexus Backend v2
+# Hydra Backend v2
 
-Production-ready Express.js API for the Radiant Nexus waitlist and admin dashboard.
+Production-ready Express.js API for the Hydra waitlist and admin dashboard.
 
 ---
 
@@ -247,4 +247,4 @@ sudo systemctl restart radiant-nexus
 
 ---
 
-*Radiant InnovaTech — Version 2.0.0 — 2026*
+*Hydra — Version 2.0.0 — 2026*

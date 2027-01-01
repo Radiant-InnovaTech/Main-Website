@@ -1,5 +1,5 @@
 [Unit]
-Description=Radiant Nexus Backend API
+Description=Hydra Backend API
 Documentation=https://radiantinnovatech.com
 After=network.target
 

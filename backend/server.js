@@ -27,7 +27,7 @@ if (!JWT_SECRET) {
   process.exit(1);
 }
 
-// Brevo transactional email HTTP API (same integration the main NEXUS app
+// Brevo transactional email HTTP API (same integration the main Hydra app
 // uses in backend/src/lib/escalation.ts -- switched from SMTP because the
 // SMTP_USER/SMTP_PASS credentials were never valid (every send failed with
 // "535 Authentication failed", silently, since deploy -- including admin

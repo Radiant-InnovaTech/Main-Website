@@ -2,7 +2,7 @@
 'use strict';
 
 /**
- * Radiant Nexus Backend — Integration Tests
+ * Hydra Backend — Integration Tests
  * Run: node test-backend.js
  * Requires the backend to be running on localhost:3000
  */
@@ -179,7 +179,7 @@ async function testValidationErrors() {
 // ── Main ─────────────────────────────────────────────────────────────────────
 async function runTests() {
   console.log('=================================================');
-  console.log('  Radiant Nexus Backend Integration Tests');
+  console.log('  Hydra Backend Integration Tests');
   console.log(`  Target: ${BACKEND_URL}`);
   console.log('=================================================');
 
