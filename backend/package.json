@@ -1,7 +1,7 @@
 {
   "name": "radiant-nexus-backend",
   "version": "2.0.0",
-  "description": "Production backend API for Radiant Nexus waitlist and admin dashboard",
+  "description": "Production backend API for Hydra waitlist and admin dashboard",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -14,7 +14,7 @@
     "waitlist",
     "admin"
   ],
-  "author": "Radiant InnovaTech",
+  "author": "Hydra",
   "license": "MIT",
   "engines": {
     "node": ">=24.0.0"

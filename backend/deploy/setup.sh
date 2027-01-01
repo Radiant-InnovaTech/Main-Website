@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # =============================================================================
-#  Radiant Nexus Backend — Ubuntu / AWS Lightsail Setup Script
+#  Hydra Backend — Ubuntu / AWS Lightsail Setup Script
 #  Run this ONCE on a fresh Ubuntu 22.04 LTS instance as a non-root user
 #  with sudo privileges (e.g. the default "ubuntu" user on Lightsail).
 #
@@ -19,7 +19,7 @@ NODE_VERSION="20"                         # Node.js LTS major version
 # ─────────────────────────────────────────────────────────────────────────────
 echo ""
 echo "======================================================"
-echo "  Radiant Nexus Backend — Lightsail Setup"
+echo "  Hydra Backend — Lightsail Setup"
 echo "  Domain: $DOMAIN"
 echo "  App dir: $APP_DIR"
 echo "======================================================"
@@ -78,7 +78,7 @@ fi
 echo "[7/8] Installing systemd service..."
 cat > /etc/systemd/system/radiant-nexus.service <<EOF
 [Unit]
-Description=Radiant Nexus Backend API
+Description=Hydra Backend API
 Documentation=https://radiantinnovatech.com
 After=network.target
 
@@ -111,7 +111,7 @@ echo "  Service installed and enabled (start it after placing .env)"
 # ── 8. Configure Nginx ────────────────────────────────────────────────────────
 echo "[8/8] Configuring Nginx reverse proxy..."
 cat > /etc/nginx/sites-available/radiant-nexus <<EOF
-# Radiant Nexus — Nginx configuration
+# Hydra — Nginx configuration
 # Proxies API calls to the Node.js backend
 # Static files (HTML/CSS/JS) are served directly by Nginx
 # Run: sudo certbot --nginx -d $DOMAIN -d www.$DOMAIN  (after DNS is pointed here)
